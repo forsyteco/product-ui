@@ -1,4 +1,4 @@
-import { useState, useMemo } from 'react';
+import { useState, useMemo, type CSSProperties } from 'react';
 import { Popover as HeadlessPopover, Portal } from '@headlessui/react';
 import { Filter, Search } from 'lucide-react';
 import { cn } from '../../utils/tailwind';
@@ -21,6 +21,12 @@ export type FilterDropdownProps = Readonly<{
   onFilterChange: (columnId: string, values: string[]) => void;
   /** Show "Select all" option (default: true) */
   showSelectAll?: boolean;
+  /** Icon color when inactive (matches header text) */
+  iconColor?: CSSProperties['color'];
+  /** Background color when active/has filters */
+  activeBackground?: CSSProperties['backgroundColor'];
+  /** Icon color when active/has filters */
+  activeForeground?: CSSProperties['color'];
 }>;
 
 function FilterDropdown({
@@ -29,6 +35,9 @@ function FilterDropdown({
   selectedValues,
   onFilterChange,
   showSelectAll = true,
+  iconColor,
+  activeBackground,
+  activeForeground,
 }: FilterDropdownProps) {
   const [searchTerm, setSearchTerm] = useState('');
 
@@ -56,6 +65,17 @@ function FilterDropdown({
     onFilterChange(columnId, [...filterValues]);
   };
 
+  const isActive = selectedValues.length > 0;
+
+  // When active, use activeForeground if provided, otherwise fall back to iconColor (header text)
+  // When inactive, use iconColor (header text color) if provided
+  const currentIconColor = isActive ? (activeForeground ?? iconColor) : iconColor;
+
+  // Container style for active background
+  const buttonStyle = isActive && activeBackground
+    ? { backgroundColor: activeBackground }
+    : undefined;
+
   return (
     <div className="relative inline-block">
       <HeadlessPopover>
@@ -63,11 +83,15 @@ function FilterDropdown({
           aria-label={`Filter ${columnId}`}
           className={cn(
             'inline-flex items-center justify-center rounded p-1',
-            selectedValues.length > 0 && 'bg-accent'
+            isActive && !activeBackground && 'bg-accent'
           )}
+          style={buttonStyle}
           onClick={(e: React.MouseEvent) => e.stopPropagation()}
         >
-          <Filter className="h-3 w-3 text-foreground" />
+          <Filter
+            className={cn('h-3 w-3', !currentIconColor && 'text-foreground')}
+            style={currentIconColor ? { color: currentIconColor } : undefined}
+          />
         </HeadlessPopover.Button>
 
         <Portal>
@@ -142,6 +166,8 @@ function FilterDropdown({
                       checked={isSelected}
                       onChange={() => handleToggleValue(value)}
                       label={displayLabel}
+                      checkedBackground={activeBackground}
+                      checkedForeground={activeForeground}
                     />
                   </label>
                 );

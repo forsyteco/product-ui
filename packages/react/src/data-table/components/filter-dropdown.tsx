@@ -1,4 +1,4 @@
-import { useState, useMemo } from 'react';
+import { useState, useMemo, type CSSProperties } from 'react';
 import { Popover as HeadlessPopover, Portal } from '@headlessui/react';
 import { Filter, Search } from 'lucide-react';
 import { cn } from '../../utils/tailwind';
@@ -19,6 +19,10 @@ export type FilterDropdownProps = Readonly<{
   filterValues: string[];
   selectedValues: string[];
   onFilterChange: (columnId: string, values: string[]) => void;
+  /** Show "Select all" option (default: true) */
+  showSelectAll?: boolean;
+  /** Custom icon color */
+  iconColor?: CSSProperties['color'];
 }>;
 
 function FilterDropdown({
@@ -26,6 +30,8 @@ function FilterDropdown({
   filterValues,
   selectedValues,
   onFilterChange,
+  showSelectAll = true,
+  iconColor,
 }: FilterDropdownProps) {
   const [searchTerm, setSearchTerm] = useState('');
 
@@ -64,7 +70,10 @@ function FilterDropdown({
           )}
           onClick={(e: React.MouseEvent) => e.stopPropagation()}
         >
-          <Filter className="h-3 w-3 text-foreground" />
+          <Filter
+            className={cn('h-3 w-3', !iconColor && 'text-foreground')}
+            style={iconColor ? { color: iconColor } : undefined}
+          />
         </HeadlessPopover.Button>
 
         <Portal>

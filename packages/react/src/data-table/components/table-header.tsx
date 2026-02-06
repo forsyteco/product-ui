@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { cn } from '../../utils/tailwind';
-import type { DataTableColumn, SortState, FilterState, SortDirection } from '../types';
+import type { DataTableColumn, SortState, FilterState, SortDirection, DataTableColorConfig } from '../types';
 import { ROW_INTERACTION, type RowInteractionMode } from '../constants';
 import SortIndicator from './sort-indicator';
 import FilterDropdown from './filter-dropdown';
@@ -16,6 +16,7 @@ export type TableHeaderProps<TData> = Readonly<{
   allRowIds: string[];
   selectedRowIds?: Set<string>;
   onSelectionChange?: (selectedIds: Set<string>) => void;
+  colorConfig?: DataTableColorConfig;
 }>;
 
 function TableHeader<TData>({
@@ -28,6 +29,7 @@ function TableHeader<TData>({
   allRowIds,
   selectedRowIds = new Set(),
   onSelectionChange,
+  colorConfig,
 }: TableHeaderProps<TData>) {
   const isSelectable = rowInteraction === ROW_INTERACTION.SELECTION;
   const isExpandable = rowInteraction === ROW_INTERACTION.EXPANDABLE;
@@ -89,14 +91,22 @@ function TableHeader<TData>({
     return 'none';
   };
 
+  const headerRowStyle = colorConfig?.headerBackground
+    ? { backgroundColor: colorConfig.headerBackground }
+    : undefined;
+
+  const headerCellStyle = colorConfig?.headerText
+    ? { color: colorConfig.headerText }
+    : undefined;
+
   return (
     <thead>
-      <tr className="bg-muted border-b border-border">
+      <tr className="bg-muted border-b border-border" style={headerRowStyle}>
         {isExpandable && (
-          <th className="w-10 px-4 py-3" aria-label="Expand" />
+          <th className="w-10 px-4 py-3" aria-label="Expand" style={headerCellStyle} />
         )}
         {isSelectable && (
-          <th className="px-4 py-3 text-left">
+          <th className="px-4 py-3 text-left" style={headerCellStyle}>
             <Checkbox
               checked={allSelected}
               onChange={handleSelectAll}
@@ -121,13 +131,14 @@ function TableHeader<TData>({
               style={{
                 width: column.width,
                 minWidth: column.minWidth,
+                ...headerCellStyle,
               }}
               onClick={() => handleSort(column)}
             >
               <div className="flex items-center gap-2">
                 <span>{column.header as ReactNode}</span>
                 {column.sortable && (
-                  <SortIndicator direction={sortDirection} />
+                  <SortIndicator direction={sortDirection} color={colorConfig?.headerText} />
                 )}
                 {column.filterable && column.filterValues && onFilterChange && (
                   <FilterDropdown
@@ -135,6 +146,8 @@ function TableHeader<TData>({
                     filterValues={column.filterValues}
                     selectedValues={getColumnFilterValues(column.id)}
                     onFilterChange={handleFilterChange}
+                    showSelectAll={column.filterSelectAll !== false}
+                    iconColor={colorConfig?.headerText}
                   />
                 )}
               </div>

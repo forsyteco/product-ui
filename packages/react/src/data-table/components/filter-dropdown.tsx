@@ -1,4 +1,4 @@
-import { useState, useMemo } from 'react';
+import { useState, useMemo, type CSSProperties } from 'react';
 import { Popover as HeadlessPopover, Portal } from '@headlessui/react';
 import { Filter, Search } from 'lucide-react';
 import { cn } from '../../utils/tailwind';
@@ -19,6 +19,14 @@ export type FilterDropdownProps = Readonly<{
   filterValues: string[];
   selectedValues: string[];
   onFilterChange: (columnId: string, values: string[]) => void;
+  /** Show "Select all" option (default: true) */
+  showSelectAll?: boolean;
+  /** Icon color when inactive (matches header text) */
+  iconColor?: CSSProperties['color'];
+  /** Background color when active/has filters */
+  activeBackground?: CSSProperties['backgroundColor'];
+  /** Icon color when active/has filters */
+  activeForeground?: CSSProperties['color'];
 }>;
 
 function FilterDropdown({
@@ -26,6 +34,10 @@ function FilterDropdown({
   filterValues,
   selectedValues,
   onFilterChange,
+  showSelectAll = true,
+  iconColor,
+  activeBackground,
+  activeForeground,
 }: FilterDropdownProps) {
   const [searchTerm, setSearchTerm] = useState('');
 
@@ -53,6 +65,17 @@ function FilterDropdown({
     onFilterChange(columnId, [...filterValues]);
   };
 
+  const isActive = selectedValues.length > 0;
+
+  // When active, use activeForeground if provided, otherwise fall back to iconColor (header text)
+  // When inactive, use iconColor (header text color) if provided
+  const currentIconColor = isActive ? (activeForeground ?? iconColor) : iconColor;
+
+  // Container style for active background
+  const buttonStyle = isActive && activeBackground
+    ? { backgroundColor: activeBackground }
+    : undefined;
+
   return (
     <div className="relative inline-block">
       <HeadlessPopover>
@@ -60,11 +83,15 @@ function FilterDropdown({
           aria-label={`Filter ${columnId}`}
           className={cn(
             'inline-flex items-center justify-center rounded p-1',
-            selectedValues.length > 0 && 'bg-accent'
+            isActive && !activeBackground && 'bg-accent'
           )}
+          style={buttonStyle}
           onClick={(e: React.MouseEvent) => e.stopPropagation()}
         >
-          <Filter className="h-3 w-3 text-foreground" />
+          <Filter
+            className={cn('h-3 w-3', !currentIconColor && 'text-foreground')}
+            style={currentIconColor ? { color: currentIconColor } : undefined}
+          />
         </HeadlessPopover.Button>
 
         <Portal>
@@ -85,35 +112,47 @@ function FilterDropdown({
                 startElement={<Search className="h-4 w-4" />}
               />
             </div>
-            <Button
-              variant="ghost"
-              size="sm"
-              onClick={selectedValues.length > 0 ? handleClearAll : handleSelectAll}
-              className="mb-2 flex-shrink-0 justify-center px-0 text-muted-foreground hover:text-foreground relative h-5 overflow-hidden"
-            >
-              <span
-                aria-hidden={selectedValues.length > 0}
-                className={cn(
-                  'inline-block transition-all duration-200',
-                  selectedValues.length > 0
-                    ? '-translate-y-full opacity-0'
-                    : 'translate-y-0 opacity-100'
-                )}
+            {showSelectAll ? (
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={selectedValues.length > 0 ? handleClearAll : handleSelectAll}
+                className="mb-2 flex-shrink-0 justify-center px-0 text-muted-foreground hover:text-foreground relative h-5 overflow-hidden"
               >
-                Select all
-              </span>
-              <span
-                aria-hidden={selectedValues.length === 0}
-                className={cn(
-                  'absolute inset-0 flex items-center justify-center transition-all duration-200',
-                  selectedValues.length > 0
-                    ? 'translate-y-0 opacity-100'
-                    : 'translate-y-full opacity-0'
-                )}
+                <span
+                  aria-hidden={selectedValues.length > 0}
+                  className={cn(
+                    'inline-block transition-all duration-200',
+                    selectedValues.length > 0
+                      ? '-translate-y-full opacity-0'
+                      : 'translate-y-0 opacity-100'
+                  )}
+                >
+                  Select all
+                </span>
+                <span
+                  aria-hidden={selectedValues.length === 0}
+                  className={cn(
+                    'absolute inset-0 flex items-center justify-center transition-all duration-200',
+                    selectedValues.length > 0
+                      ? 'translate-y-0 opacity-100'
+                      : 'translate-y-full opacity-0'
+                  )}
+                >
+                  Clear all
+                </span>
+              </Button>
+            ) : (
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={handleClearAll}
+                disabled={selectedValues.length === 0}
+                className="mb-2 flex-shrink-0 justify-center px-0 text-muted-foreground hover:text-foreground h-5"
               >
                 Clear all
-              </span>
-            </Button>
+              </Button>
+            )}
             <div data-testid="filter-options" className="overflow-y-auto flex-1 min-h-0">
               {filteredValues.map((value) => {
                 const isSelected = selectedValues.includes(value);
@@ -127,6 +166,8 @@ function FilterDropdown({
                       checked={isSelected}
                       onChange={() => handleToggleValue(value)}
                       label={displayLabel}
+                      checkedBackground={activeBackground}
+                      checkedForeground={activeForeground}
                     />
                   </label>
                 );

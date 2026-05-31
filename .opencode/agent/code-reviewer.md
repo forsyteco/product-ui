@@ -11,6 +11,10 @@ This review is **advisory only**. The workflow never blocks the merge. Your outp
 
 If the OpenCode runner provides an explicit output schema/format contract, follow that contract exactly (it takes priority over this document's presentation examples).
 
+When run by the GitHub automation workflow, return **JSON only** (no markdown prose, no fenced code blocks, no extra text), with this exact shape:
+`{"findings":[{"title":"string","body":"string","severity":"info|warning|error","path":"string","line":1}]}`
+If there are no findings, return exactly: `{"findings":[]}`.
+
 ---
 
 ## Core Rules — Read From Project Conventions

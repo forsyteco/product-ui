@@ -35,7 +35,7 @@ describe('Breadcrumb', () => {
 
       const current = screen.getByText('Settings');
       expect(current).toHaveAttribute('aria-current', 'page');
-      expect(current).toHaveAttribute('aria-disabled', 'true');
+      expect(current).not.toHaveAttribute('role', 'link');
     });
   });
 

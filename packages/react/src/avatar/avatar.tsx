@@ -24,13 +24,14 @@ function Avatar({ className, ...props }: AvatarProps) {
 
 export type AvatarImageProps = React.ComponentPropsWithoutRef<'img'>;
 
-function AvatarImage({ className, ...props }: AvatarImageProps) {
+function AvatarImage({ className, alt = '', ...props }: AvatarImageProps) {
   // Render a real <img> so tests and consumers can rely on DOM semantics,
   // while still letting Radix control loading/fallback behavior.
   return (
     <AvatarPrimitive.Image asChild>
       <img
         data-slot="avatar-image"
+        alt={alt}
         className={cn('aspect-square size-full', className)}
         {...props}
       />

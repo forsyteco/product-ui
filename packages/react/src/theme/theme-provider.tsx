@@ -1,4 +1,12 @@
-import { type ReactNode, createContext, useContext, useEffect, useState } from 'react';
+import {
+  type ReactNode,
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useState,
+} from 'react';
 
 export type ColourScheme = 'yellow' | 'blue';
 
@@ -102,24 +110,27 @@ function ThemeProvider({
     return () => mediaQuery.removeEventListener('change', handleChange);
   }, [mode]);
 
-  const setColourScheme = (newScheme: ColourScheme) => {
+  const setColourScheme = useCallback((newScheme: ColourScheme) => {
     setColourSchemeState(newScheme);
-  };
+  }, []);
 
-  const setMode = (newMode: ThemeMode) => {
+  const setMode = useCallback((newMode: ThemeMode) => {
     setModeState(newMode);
-  };
+  }, []);
+
+  const contextValue = useMemo(
+    () => ({
+      colourScheme: colourSchemeState,
+      mode,
+      setColourScheme,
+      setMode,
+      resolvedMode,
+    }),
+    [colourSchemeState, mode, setColourScheme, setMode, resolvedMode]
+  );
 
   return (
-    <ThemeContext.Provider
-      value={{
-        colourScheme: colourSchemeState,
-        mode,
-        setColourScheme,
-        setMode,
-        resolvedMode,
-      }}
-    >
+    <ThemeContext.Provider value={contextValue}>
       {children}
     </ThemeContext.Provider>
   );

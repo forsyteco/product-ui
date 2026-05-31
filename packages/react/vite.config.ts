@@ -2,16 +2,17 @@
 import { defineConfig } from 'vite';
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
-import { posix as pathPosix, resolve } from 'path';
 import dts from 'vite-plugin-dts';
-import path from 'node:path';
+import path, { posix as pathPosix, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { storybookTest } from '@storybook/addon-vitest/vitest-plugin';
 import { playwright } from '@vitest/browser-playwright';
 import type { ModuleFormat } from 'rollup';
 
 const dirname =
-  typeof __dirname !== 'undefined' ? __dirname : path.dirname(fileURLToPath(import.meta.url));
+  typeof __dirname === 'undefined'
+    ? path.dirname(fileURLToPath(import.meta.url))
+    : __dirname;
 
 const componentEntries = [
   'avatar',
@@ -54,15 +55,23 @@ const libEntries = {
 const isEsOrCjs = (format: ModuleFormat): format is 'es' | 'cjs' =>
   format === 'es' || format === 'cjs';
 
+function getEntryExtension(format: 'es' | 'cjs') {
+  return format === 'es' ? 'mjs' : 'cjs';
+}
+
 const withFileName = (entryName: string, format: ModuleFormat) => {
   if (!isEsOrCjs(format)) {
     // This shouldn't happen given build.lib.formats, but keeps TS + runtime honest.
     throw new Error(`Unsupported output format: ${format}`);
   }
 
-  return entryName === 'index'
-    ? `index.${format === 'es' ? 'mjs' : 'cjs'}`
-    : pathPosix.join(entryName, `index.${format === 'es' ? 'mjs' : 'cjs'}`);
+  const extension = getEntryExtension(format);
+
+  if (entryName === 'index') {
+    return `index.${extension}`;
+  }
+
+  return pathPosix.join(entryName, `index.${extension}`);
 };
 
 export default defineConfig({

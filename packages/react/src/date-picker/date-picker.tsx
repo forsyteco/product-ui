@@ -176,7 +176,7 @@ function DatePicker(props: Readonly<DatePickerProps>) {
 
   const handleSubmitCapture = (event: React.FormEvent<HTMLDivElement>) => {
     const nativeEvent = event.nativeEvent as SubmitEvent;
-    const submitter = nativeEvent.submitter as HTMLElement | null;
+    const submitter = nativeEvent.submitter;
     const activeElement = document.activeElement as HTMLElement | null;
 
     if (

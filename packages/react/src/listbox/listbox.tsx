@@ -42,7 +42,7 @@ function Listbox({
   return (
     <BaseSelect.Root<ListboxOption>
       value={isControlled ? (value ?? null) : undefined}
-      defaultValue={!isControlled ? (defaultValue ?? undefined) : undefined}
+      defaultValue={isControlled ? undefined : (defaultValue ?? undefined)}
       onValueChange={(next) => {
         const resolved =
           typeof next === 'object'

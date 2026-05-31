@@ -6,10 +6,8 @@ on:
     paths:
       - "packages/react/**/*.ts"
       - "packages/react/**/*.tsx"
-      - "packages/mcp/**/*.ts"
-      - "packages/mcp/**/*.tsx"
       - "package.json"
-      - "packages/**/package.json"
+      - "packages/react/package.json"
       - "README.md"
       - ".cursor/rules/**"
       - ".opencode/agent/**"
@@ -44,8 +42,9 @@ jobs:
         uses: anomalyco/opencode/github@908e28175f9e5c46206c8884bdd9a7dbb31d0f0b
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-          OPENCODE_PERMISSION: '{ "write": "deny", "edit": "deny", "doom_loop": "allow", "external_directory": "allow", "bash": { "*": "deny", "gh*": "allow", "gh pr review*": "deny" } }'
+          OPENCODE_PERMISSION: '{ "write": "deny", "edit": "deny", "doom_loop": "allow", "external_directory": "allow", "bash": { "*": "deny" } }'
         with:
           model: anthropic/claude-sonnet-4-6
           prompt: |
-            You are the code-reviewer agent. Read `.opencode/agent/code-reviewer.md` and follow every instruction in it to review this pull request. The agent file lists every cursor rule you must read, what to check, how to score, what to skip, and how to post the review with the gh CLI.
+            You are the code-reviewer agent. Read `.opencode/agent/code-reviewer.md` and follow every instruction in it to review this pull request.
+            Return review findings only (no shell commands, no gh CLI/API calls, no manual posting). The OpenCode GitHub runner will publish the review output.

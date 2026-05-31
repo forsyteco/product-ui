@@ -47,4 +47,21 @@ jobs:
           model: anthropic/claude-sonnet-4-6
           prompt: |
             You are the code-reviewer agent. Read `.opencode/agent/code-reviewer.md` and follow every instruction in it to review this pull request.
-            Return review findings only (no shell commands, no gh CLI/API calls, no manual posting). The OpenCode GitHub runner will publish the review output.
+
+            Return ONLY valid JSON. Do not include markdown fences, prose before/after JSON, or any extra text.
+
+            Use exactly this schema:
+            {
+              "findings": [
+                {
+                  "title": "string",
+                  "body": "string",
+                  "severity": "info" | "warning" | "error",
+                  "path": "string",
+                  "line": number
+                }
+              ]
+            }
+
+            If there are no findings, return:
+            {"findings":[]}

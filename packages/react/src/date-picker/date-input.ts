@@ -50,62 +50,75 @@ function buildDateFromComponents({ day, month, year }: DateComponents) {
   return parsed.isValid() ? startOfDay(parsed) : undefined;
 }
 
+function parseDayMonthYearComponents(trimmed: string, digitsOnly: string): DateComponents | null {
+  const slashMatch = trimmed.match(/^(\d{1,2})\/(\d{1,2})\/(\d{2,4})$/);
+  if (slashMatch) {
+    const yearToken = slashMatch[3];
+    const year =
+      yearToken.length === 2 ? normalizeTwoDigitYear(Number(yearToken)) : Number(yearToken);
+
+    return {
+      day: Number(slashMatch[1]),
+      month: Number(slashMatch[2]),
+      year,
+    };
+  }
+
+  if (digitsOnly.length < 6) {
+    return null;
+  }
+
+  return {
+    day: Number(digitsOnly.slice(0, 2)),
+    month: Number(digitsOnly.slice(2, 4)),
+    year:
+      digitsOnly.length >= 8
+        ? Number(digitsOnly.slice(4, 8))
+        : normalizeTwoDigitYear(Number(digitsOnly.slice(4, 6))),
+  };
+}
+
+function parseMonthDayYearComponents(trimmed: string): DateComponents | null {
+  const slashMatch = trimmed.match(/^(\d{1,2})\/(\d{1,2})\/(\d{2,4})$/);
+  if (!slashMatch) {
+    return null;
+  }
+
+  const yearToken = slashMatch[3];
+  const year = yearToken.length === 2 ? normalizeTwoDigitYear(Number(yearToken)) : Number(yearToken);
+
+  return {
+    day: Number(slashMatch[2]),
+    month: Number(slashMatch[1]),
+    year,
+  };
+}
+
+function parseIsoComponents(trimmed: string): DateComponents | null {
+  const isoMatch = trimmed.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);
+  if (!isoMatch) {
+    return null;
+  }
+
+  return {
+    day: Number(isoMatch[3]),
+    month: Number(isoMatch[2]),
+    year: Number(isoMatch[1]),
+  };
+}
+
 function extractDateComponents(trimmed: string, inputFormat: string): DateComponents | null {
   const digitsOnly = trimmed.replace(/\D/g, '');
+  const parserByFormat: Record<string, (value: string) => DateComponents | null> = {
+    'DD/MM/YYYY': (value) => parseDayMonthYearComponents(value, digitsOnly),
+    'DD/MM/YY': (value) => parseDayMonthYearComponents(value, digitsOnly),
+    'MM/DD/YYYY': parseMonthDayYearComponents,
+    'MM/DD/YY': parseMonthDayYearComponents,
+    'YYYY-MM-DD': parseIsoComponents,
+  };
 
-  if (inputFormat === 'DD/MM/YYYY' || inputFormat === 'DD/MM/YY') {
-    const slashMatch = trimmed.match(/^(\d{1,2})\/(\d{1,2})\/(\d{2,4})$/);
-    if (slashMatch) {
-      const yearToken = slashMatch[3];
-      const year =
-        yearToken.length === 2 ? normalizeTwoDigitYear(Number(yearToken)) : Number(yearToken);
-
-      return {
-        day: Number(slashMatch[1]),
-        month: Number(slashMatch[2]),
-        year,
-      };
-    }
-
-    if (digitsOnly.length >= 6) {
-      return {
-        day: Number(digitsOnly.slice(0, 2)),
-        month: Number(digitsOnly.slice(2, 4)),
-        year:
-          digitsOnly.length >= 8
-            ? Number(digitsOnly.slice(4, 8))
-            : normalizeTwoDigitYear(Number(digitsOnly.slice(4, 6))),
-      };
-    }
-  }
-
-  if (inputFormat === 'MM/DD/YYYY' || inputFormat === 'MM/DD/YY') {
-    const slashMatch = trimmed.match(/^(\d{1,2})\/(\d{1,2})\/(\d{2,4})$/);
-    if (slashMatch) {
-      const yearToken = slashMatch[3];
-      const year =
-        yearToken.length === 2 ? normalizeTwoDigitYear(Number(yearToken)) : Number(yearToken);
-
-      return {
-        day: Number(slashMatch[2]),
-        month: Number(slashMatch[1]),
-        year,
-      };
-    }
-  }
-
-  if (inputFormat === 'YYYY-MM-DD') {
-    const isoMatch = trimmed.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);
-    if (isoMatch) {
-      return {
-        day: Number(isoMatch[3]),
-        month: Number(isoMatch[2]),
-        year: Number(isoMatch[1]),
-      };
-    }
-  }
-
-  return null;
+  const parser = parserByFormat[inputFormat];
+  return parser ? parser(trimmed) : null;
 }
 
 function componentValidationError(components: DateComponents) {

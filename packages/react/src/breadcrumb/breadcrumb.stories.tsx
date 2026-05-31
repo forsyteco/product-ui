@@ -59,7 +59,7 @@ export const Playground: Story = {
   args: {
     collapsed: true,
   } as { collapsed: boolean },
-  render: (args) => {
+  render: function Render(args) {
     const collapsed = (args as { collapsed?: boolean }).collapsed ?? true;
 
     return (

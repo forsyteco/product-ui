@@ -15,7 +15,7 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const ConfirmationDialog: Story = {
-  render: () => {
+  render: function Render() {
     const [isOpen, setIsOpen] = useState(false);
     const [confirmed, setConfirmed] = useState(false);
 

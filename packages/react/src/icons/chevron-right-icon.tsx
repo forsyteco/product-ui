@@ -1,6 +1,6 @@
 import type { IconProps } from './icon-props';
 
-export function ChevronRightIcon({ className }: IconProps) {
+export function ChevronRightIcon({ className }: Readonly<IconProps>) {
   return (
     <svg
       className={className}

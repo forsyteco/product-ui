@@ -14,7 +14,8 @@ export type CountryFlagProps = Readonly<{
 
 export function CountryFlag({ isoCode, src, className, size = 'default' }: CountryFlagProps) {
   const [hasError, setHasError] = useState(false);
-  const flagUrl = src ?? useCountryFlagUrl(isoCode);
+  const providerFlagUrl = useCountryFlagUrl(isoCode);
+  const flagUrl = src ?? providerFlagUrl;
 
   if (!flagUrl || hasError) {
     return null;

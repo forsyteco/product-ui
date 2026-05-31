@@ -50,7 +50,7 @@ export const Default: Story = {
     minQueryLength: 5
   },
 
-  render: () => {
+  render: function Render() {
     const [selected, setSelected] = useState<AutocompleteOption | null>(null);
     return (
       <div className="w-72">
@@ -73,7 +73,7 @@ export const Default: Story = {
 };
 
 export const Playground: Story = {
-  render: (args) => {
+  render: function Render(args) {
     const [selected, setSelected] = useState<AutocompleteOption | null>(null);
     return (
       <div className="w-72">

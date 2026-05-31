@@ -49,7 +49,7 @@ export const States: Story = {
 };
 
 export const Controlled: Story = {
-  render: () => {
+  render: function Render() {
     const [checked, setChecked] = useState(false);
     return (
       <Checkbox

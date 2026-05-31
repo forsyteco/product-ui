@@ -38,7 +38,7 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
-  render: () => {
+  render: function Render() {
     const [checked, setChecked] = useState(false);
     return (
       <Switch
@@ -51,7 +51,7 @@ export const Default: Story = {
 };
 
 export const Playground: Story = {
-  render: (args) => {
+  render: function Render(args) {
     const [checked, setChecked] = useState(args.checked ?? false);
     return (
       <Switch

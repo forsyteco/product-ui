@@ -53,7 +53,7 @@ const unitedKingdom =
   ({ id: 'gb', label: 'United Kingdom', value: 'gb' } satisfies CountryComboboxOption);
 
 export const CountrySelectorWithFlags: Story = {
-  render: () => {
+  render: function Render() {
     const [selected, setSelected] = useState<CountryComboboxOption | null>(null);
     return (
       <div className={storyStyles.layout}>
@@ -73,7 +73,7 @@ export const CountrySelectorWithFlags: Story = {
 };
 
 export const CountrySelectorWithInitialValue: Story = {
-  render: () => {
+  render: function Render() {
     const [selected, setSelected] = useState<CountryComboboxOption | null>(unitedKingdom);
     return (
       <div className={storyStyles.layout}>
@@ -90,7 +90,7 @@ export const CountrySelectorWithInitialValue: Story = {
 };
 
 export const CountrySelectorWithQuickSelect: Story = {
-  render: () => {
+  render: function Render() {
     const [selected, setSelected] = useState<CountryComboboxOption | null>(null);
     return (
       <div className={storyStyles.layout}>

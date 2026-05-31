@@ -24,7 +24,7 @@ const CALENDAR_BUTTON_SIZE: Record<NonNullable<TextInputProps['size']>, IconOnly
   lg: 'lg',
 };
 
-export type DatePickerProps = {
+export type DatePickerProps = Readonly<{
   value?: Date | null;
   defaultValue?: Date;
   onValueChange?: (value?: Date) => void;
@@ -57,9 +57,20 @@ export type DatePickerProps = {
     React.ComponentProps<typeof Calendar>,
     'mode' | 'selected' | 'onSelect' | 'defaultMonth'
   >;
-};
+}>;
 
-function DatePicker(props: DatePickerProps) {
+function shouldIgnoreSubmit(element: HTMLElement | null, popoverRef: React.RefObject<HTMLDivElement | null>) {
+  return Boolean(
+    element &&
+      (popoverRef.current?.contains(element) || element.closest('[data-calendar-submit-ignore="true"]'))
+  );
+}
+
+function isOpenCalendarKey(event: React.KeyboardEvent<HTMLInputElement>) {
+  return event.key === 'ArrowDown' || (event.altKey && event.key === 'ArrowDown');
+}
+
+function DatePicker(props: Readonly<DatePickerProps>) {
   const {
     value: valueProp,
     defaultValue,
@@ -167,14 +178,11 @@ function DatePicker(props: DatePickerProps) {
     const nativeEvent = event.nativeEvent as SubmitEvent;
     const submitter = nativeEvent.submitter as HTMLElement | null;
     const activeElement = document.activeElement as HTMLElement | null;
-    const shouldIgnoreSubmit = (element: HTMLElement | null) =>
-      Boolean(
-        element &&
-          (popoverRef.current?.contains(element) ||
-            element.closest('[data-calendar-submit-ignore="true"]'))
-      );
 
-    if (shouldIgnoreSubmit(submitter) || shouldIgnoreSubmit(activeElement)) {
+    if (
+      shouldIgnoreSubmit(submitter, popoverRef) ||
+      shouldIgnoreSubmit(activeElement, popoverRef)
+    ) {
       event.preventDefault();
       event.stopPropagation();
     }
@@ -201,7 +209,7 @@ function DatePicker(props: DatePickerProps) {
       return;
     }
 
-    if (event.key === 'ArrowDown' || (event.altKey && event.key === 'ArrowDown')) {
+    if (isOpenCalendarKey(event)) {
       event.preventDefault();
       setOpen(true);
     }

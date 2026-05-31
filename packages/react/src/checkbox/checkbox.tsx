@@ -1,4 +1,4 @@
-import { type InputHTMLAttributes, type CSSProperties } from 'react';
+import { type InputHTMLAttributes, type CSSProperties, useId } from 'react';
 import { cva, type VariantProps } from 'class-variance-authority';
 import { cn } from '../utils/tailwind';
 
@@ -42,7 +42,8 @@ export type CheckboxProps = Omit<InputHTMLAttributes<HTMLInputElement>, 'type'> 
 };
 
 function Checkbox({ label, size, className, id, checked, checkedBackground, checkedForeground, ...props }: CheckboxProps) {
-  const checkboxId = id || `checkbox-${Math.random().toString(36).substr(2, 9)}`;
+  const generatedId = useId();
+  const checkboxId = id ?? generatedId;
 
   // Use custom colors if provided
   const hasCustomColors = checkedBackground || checkedForeground;

@@ -27,7 +27,7 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
-  render: () => {
+  render: function Render() {
     const [isOpen, setIsOpen] = useState(false);
     return (
       <>
@@ -56,7 +56,7 @@ export const Default: Story = {
 };
 
 export const Playground: Story = {
-  render: (args) => {
+  render: function Render(args) {
     const [isOpen, setIsOpen] = useState(false);
     return (
       <>

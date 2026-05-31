@@ -38,7 +38,7 @@ function highlightQuery(text: string, query: string) {
   );
 }
 
-function AddressSearchOption({ query }: { query: string }) {
+function AddressSearchOption({ query }: Readonly<{ query: string }>) {
   const secondaryLine = [mockSearchableAddress.city, mockSearchableAddress.county, mockSearchableAddress.postcode]
     .filter(Boolean)
     .join(', ');
@@ -53,7 +53,7 @@ function AddressSearchOption({ query }: { query: string }) {
   );
 }
 
-type ManualAddressFieldsProps = {
+type ManualAddressFieldsProps = Readonly<{
   streetLines: string[];
   city: string;
   county: string;
@@ -63,7 +63,7 @@ type ManualAddressFieldsProps = {
   onCityChange: (value: string) => void;
   onCountyChange: (value: string) => void;
   onPostcodeChange: (value: string) => void;
-};
+}>;
 
 function hasManualFieldValues(streetLines: string[], city: string, county: string, postcode: string) {
   return (

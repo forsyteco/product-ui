@@ -33,16 +33,16 @@ export const WithForm: Story = {
       <PopoverContent>
         <form className="space-y-4">
           <div>
-            <label className="block text-base font-medium text-gray-700">Status</label>
-            <select className="mt-1 block w-full rounded-md border-gray-300">
+            <label htmlFor="popover-filter-status" className="block text-base font-medium text-gray-700">Status</label>
+            <select id="popover-filter-status" className="mt-1 block w-full rounded-md border-gray-300">
               <option>All</option>
               <option>Active</option>
               <option>Inactive</option>
             </select>
           </div>
           <div>
-            <label className="block text-base font-medium text-gray-700">Date Range</label>
-            <Input type="date" className="mt-1" />
+            <label htmlFor="popover-filter-date" className="block text-base font-medium text-gray-700">Date Range</label>
+            <Input id="popover-filter-date" type="date" className="mt-1" />
           </div>
           <Button type="submit" className="w-full">
             Apply

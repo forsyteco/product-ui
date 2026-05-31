@@ -12,7 +12,11 @@ function CardHeader({ className, ...props }: React.ComponentProps<'div'>) {
 }
 
 function CardTitle({ className, ...props }: React.ComponentProps<'h3'>) {
-  return <h3 data-slot="card-title" className={clsx(styles.title, className)} {...props} />;
+  return (
+    <h3 data-slot="card-title" className={clsx(styles.title, className)} {...props}>
+      {props.children}
+    </h3>
+  );
 }
 
 function CardDescription({ className, ...props }: React.ComponentProps<'p'>) {

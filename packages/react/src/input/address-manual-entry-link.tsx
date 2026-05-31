@@ -4,11 +4,11 @@ import styles from './address-form-example.module.css';
 
 const MANUAL_ENTRY_ACTIVE_LABEL = "Can't find the correct address? Enter it manually";
 
-type AddressManualEntryLinkProps = {
+type AddressManualEntryLinkProps = Readonly<{
   searchActive: boolean;
   onClick: () => void;
   className?: string;
-};
+}>;
 
 export function AddressManualEntryLink({ searchActive, onClick, className }: AddressManualEntryLinkProps) {
   return (

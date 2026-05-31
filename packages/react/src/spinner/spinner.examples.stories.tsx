@@ -84,7 +84,7 @@ async function wait(ms: number) {
 }
 
 export const FullLifecycle: Story = {
-  render: () => {
+  render: function Render() {
     const [isLoading, setIsLoading] = useState(false);
     const [loadedContent, setLoadedContent] = useState('');
 

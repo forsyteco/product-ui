@@ -2,7 +2,7 @@ import { type ReactNode } from 'react';
 import { Transition as HeadlessTransition } from '@headlessui/react';
 import { cn } from '../utils/tailwind';
 
-export type TransitionProps = {
+export type TransitionProps = Readonly<{
   show?: boolean;
   children: ReactNode;
   className?: string;
@@ -12,7 +12,7 @@ export type TransitionProps = {
   leave?: string;
   leaveFrom?: string;
   leaveTo?: string;
-};
+}>;
 
 function Transition({
   show,

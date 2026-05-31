@@ -26,7 +26,7 @@ const countries: AutocompleteOption[] = [
 ];
 
 export const CountrySearch: Story = {
-  render: () => {
+  render: function Render() {
     const [selected, setSelected] = useState<AutocompleteOption | null>(null);
     return (
       <div className="p-6 max-w-md">

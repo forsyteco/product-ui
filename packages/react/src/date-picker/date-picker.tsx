@@ -59,7 +59,7 @@ export type DatePickerProps = Readonly<{
   >;
 }>;
 
-function shouldIgnoreSubmit(element: HTMLElement | null, popoverRef: React.RefObject<HTMLDivElement | null>) {
+function shouldIgnoreSubmit(element: Element | null, popoverRef: React.RefObject<HTMLDivElement | null>) {
   return Boolean(
     element &&
       (popoverRef.current?.contains(element) || element.closest('[data-calendar-submit-ignore="true"]'))
@@ -68,6 +68,62 @@ function shouldIgnoreSubmit(element: HTMLElement | null, popoverRef: React.RefOb
 
 function isOpenCalendarKey(event: React.KeyboardEvent<HTMLInputElement>) {
   return event.key === 'ArrowDown' || (event.altKey && event.key === 'ArrowDown');
+}
+
+function createSubmitCaptureHandler(popoverRef: React.RefObject<HTMLDivElement | null>) {
+  return (event: React.FormEvent<HTMLDivElement>) => {
+    const nativeEvent = event.nativeEvent as SubmitEvent;
+    const submitter = nativeEvent.submitter;
+    const activeElement = document.activeElement;
+
+    if (
+      shouldIgnoreSubmit(submitter, popoverRef) ||
+      shouldIgnoreSubmit(activeElement, popoverRef)
+    ) {
+      event.preventDefault();
+      event.stopPropagation();
+    }
+  };
+}
+
+function buildMergedCalendarProps({
+  calendarProps,
+  disabledMatchers,
+  minDate,
+  maxDate,
+}: Readonly<{
+  calendarProps: DatePickerProps['calendarProps'];
+  disabledMatchers: Matcher[];
+  minDate?: Date;
+  maxDate?: Date;
+}>) {
+  return {
+    ...calendarProps,
+    disabled: disabledMatchers.length > 0 ? disabledMatchers : calendarProps?.disabled,
+    startMonth: calendarProps?.startMonth ?? minDate,
+    endMonth: calendarProps?.endMonth ?? maxDate,
+  };
+}
+
+function createCalendarSelectHandler(
+  validateDate: (date: Date) => string | undefined,
+  setSelectedDate: (nextValue?: Date) => void,
+  setOpen: React.Dispatch<React.SetStateAction<boolean>>
+) {
+  return (date?: Date) => {
+    if (!date) {
+      return;
+    }
+
+    const normalizedDate = normalizeSelectedDate(date);
+    const constraintError = validateDate(normalizedDate);
+    if (constraintError) {
+      return;
+    }
+
+    setSelectedDate(normalizedDate);
+    setOpen(false);
+  };
 }
 
 function DatePicker(props: Readonly<DatePickerProps>) {
@@ -174,34 +230,26 @@ function DatePicker(props: Readonly<DatePickerProps>) {
     }
   }, [defaultValue, isControlled]);
 
-  const handleSubmitCapture = (event: React.FormEvent<HTMLDivElement>) => {
-    const nativeEvent = event.nativeEvent as SubmitEvent;
-    const submitter = nativeEvent.submitter as HTMLElement | null;
-    const activeElement = document.activeElement as HTMLElement | null;
+  const handleSubmitCapture = React.useMemo(
+    () => createSubmitCaptureHandler(popoverRef),
+    [popoverRef]
+  );
 
-    if (
-      shouldIgnoreSubmit(submitter, popoverRef) ||
-      shouldIgnoreSubmit(activeElement, popoverRef)
-    ) {
-      event.preventDefault();
-      event.stopPropagation();
-    }
-  };
+  const handleCalendarSelect = React.useMemo(
+    () => createCalendarSelectHandler(validateDate, setSelectedDate, setOpen),
+    [setOpen, setSelectedDate, validateDate]
+  );
 
-  const handleCalendarSelect = (date?: Date) => {
-    if (!date) {
-      return;
-    }
-
-    const normalizedDate = normalizeSelectedDate(date);
-    const constraintError = validateDate(normalizedDate);
-    if (constraintError) {
-      return;
-    }
-
-    setSelectedDate(normalizedDate);
-    setOpen(false);
-  };
+  const mergedCalendarProps = React.useMemo(
+    () =>
+      buildMergedCalendarProps({
+        calendarProps,
+        disabledMatchers,
+        minDate,
+        maxDate,
+      }),
+    [calendarProps, disabledMatchers, maxDate, minDate]
+  );
 
   const handleInputKeyDown = (event: React.KeyboardEvent<HTMLInputElement>) => {
     if (event.key === 'Enter') {
@@ -213,13 +261,6 @@ function DatePicker(props: Readonly<DatePickerProps>) {
       event.preventDefault();
       setOpen(true);
     }
-  };
-
-  const mergedCalendarProps = {
-    ...calendarProps,
-    disabled: disabledMatchers.length > 0 ? disabledMatchers : calendarProps?.disabled,
-    startMonth: calendarProps?.startMonth ?? minDate,
-    endMonth: calendarProps?.endMonth ?? maxDate,
   };
 
   return (

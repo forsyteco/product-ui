@@ -1736,8 +1736,6 @@ describe('DataTable', () => {
 
     it('should apply custom active background color to filter icon when filters are applied', async () => {
       // Arrange
-      const user = userEvent.setup();
-
       render(
         <DataTable
           {...createDefaultProps({

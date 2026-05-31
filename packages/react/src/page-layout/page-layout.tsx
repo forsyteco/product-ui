@@ -349,7 +349,7 @@ export const PageLayoutPane = React.forwardRef<HTMLDivElement, PageLayoutPanePro
     React.useEffect(() => {
       if (!resizable || !widthStorageKey) return
       try {
-        const raw = window.localStorage.getItem(widthStorageKey)
+        const raw = globalThis.localStorage.getItem(widthStorageKey)
         if (!raw) return
         const n = Number(raw)
         if (Number.isFinite(n) && n >= minWidth) setPaneWidth(n)
@@ -362,7 +362,7 @@ export const PageLayoutPane = React.forwardRef<HTMLDivElement, PageLayoutPanePro
     React.useEffect(() => {
       if (!resizable || !widthStorageKey || paneWidth == null) return
       try {
-        window.localStorage.setItem(widthStorageKey, String(paneWidth))
+        globalThis.localStorage.setItem(widthStorageKey, String(paneWidth))
       } catch {
         // ignore
       }

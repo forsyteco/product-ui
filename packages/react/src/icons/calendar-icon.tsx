@@ -1,6 +1,6 @@
 import type { IconProps } from './icon-props';
 
-export function CalendarIcon({ className }: IconProps) {
+export function CalendarIcon({ className }: Readonly<IconProps>) {
   return (
     <svg
       className={className}

@@ -94,7 +94,7 @@ function Root({
   renderOption,
   className,
   children,
-}: ComboboxRootProps) {
+}: Readonly<ComboboxRootProps>) {
   const inputId = React.useId();
   const isValueControlled = valueProp !== undefined;
   const isQueryControlled = queryProp !== undefined;
@@ -406,7 +406,7 @@ function Hint({
   return <p {...props} className={clsx(captionStyles.hint, className)} />;
 }
 
-function Error({
+function ComboboxError({
   className,
   ...props
 }: React.HTMLAttributes<HTMLParagraphElement>) {
@@ -427,7 +427,7 @@ export const Combobox = {
   Option,
   Empty,
   Hint,
-  Error,
+  Error: ComboboxError,
 } as const;
 
 export { LeadingVisual, TrailingVisual, TrailingAction };

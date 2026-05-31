@@ -3,12 +3,12 @@ import { cn } from '../utils/tailwind';
 
 const DEFAULT_COLORS = ['var(--color-spinner-primary)', 'var(--color-spinner-secondary)', 'var(--color-spinner-tertiary)'];
 
-export type SpinnerProps = {
+export type SpinnerProps = Readonly<{
   size?: number;
   strokeWidth?: number;
   colors?: string[];
   className?: string;
-};
+}>;
 
 function Spinner({
   size = 50,

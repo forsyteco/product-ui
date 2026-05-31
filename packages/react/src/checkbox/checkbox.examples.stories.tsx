@@ -14,7 +14,7 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const SettingsForm: Story = {
-  render: () => {
+  render: function Render() {
     const [settings, setSettings] = useState({
       email: true,
       push: false,

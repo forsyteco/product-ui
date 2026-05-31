@@ -22,14 +22,15 @@ const statusOptions: ListboxOption[] = [
 ];
 
 export const StatusSelector: Story = {
-  render: () => {
+  render: function Render() {
     const [selected, setSelected] = useState<ListboxOption | null>(null);
     return (
       <div className="max-w-xs">
-        <label className="block text-base font-medium mb-2 text-foreground">
+        <label htmlFor="status-selector-listbox" className="block text-base font-medium mb-2 text-foreground">
           Status
         </label>
         <Listbox
+          id="status-selector-listbox"
           options={statusOptions}
           value={selected}
           onChange={setSelected}

@@ -20,7 +20,7 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const RangePickerInCard: Story = {
-  render: () => {
+  render: function Render() {
     const [range, setRange] = useState<DateRange | undefined>();
 
     const label =

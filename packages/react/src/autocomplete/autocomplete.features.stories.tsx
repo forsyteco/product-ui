@@ -37,7 +37,7 @@ const options: AutocompleteOption[] = [
 ];
 
 export const Basic: Story = {
-  render: () => {
+  render: function Render() {
     const [selected, setSelected] = useState<AutocompleteOption | null>(null);
     return (
       <div className="w-72">
@@ -60,7 +60,7 @@ export const Basic: Story = {
 };
 
 export const WithInitialValue: Story = {
-  render: () => {
+  render: function Render() {
     const [selected, setSelected] = useState<AutocompleteOption | null>(options[1]);
     return (
       <div className="w-72">
@@ -98,7 +98,7 @@ export const Disabled: Story = {
 };
 
 export const WithLoading: Story = {
-  render: () => {
+  render: function Render() {
     const [selected, setSelected] = useState<AutocompleteOption | null>(null);
     return (
       <div className="w-72">

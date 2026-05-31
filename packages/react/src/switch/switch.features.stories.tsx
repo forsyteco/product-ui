@@ -59,7 +59,7 @@ export const WithDescription: Story = {
 };
 
 export const Controlled: Story = {
-  render: () => {
+  render: function Render() {
     const [checked, setChecked] = useState(false);
     return (
       <Switch

@@ -3,17 +3,17 @@ import { Popover as HeadlessPopover } from '@headlessui/react';
 import { Button, type ButtonProps } from '../button';
 import { cn } from '../utils/tailwind';
 
-export type PopoverProps = {
+export type PopoverProps = Readonly<{
   children: ReactNode;
   className?: string;
-};
+}>;
 
 export type PopoverTriggerProps = Omit<ButtonProps, 'as'>;
 
-export type PopoverContentProps = {
+export type PopoverContentProps = Readonly<{
   children: ReactNode;
   className?: string;
-};
+}>;
 
 function Popover({ children, className }: PopoverProps) {
   return (

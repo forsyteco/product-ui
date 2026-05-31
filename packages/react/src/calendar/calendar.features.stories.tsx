@@ -17,7 +17,7 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const ControlledSingle: Story = {
-  render: () => {
+  render: function Render() {
     const [selected, setSelected] = useState<Date | undefined>(undefined);
 
     return (
@@ -46,7 +46,7 @@ export const MultipleMonths: Story = {
 };
 
 export const DisabledSelected: Story = {
-  render: () => {
+  render: function Render() {
     const date = dayjs().set('date', 8).toDate();
     return <Calendar mode="single" selected={date} disabled={date} />;
   },

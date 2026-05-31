@@ -15,7 +15,7 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Notification: Story = {
-  render: () => {
+  render: function Render() {
     const [show, setShow] = useState(false);
     return (
       <div className="p-6">

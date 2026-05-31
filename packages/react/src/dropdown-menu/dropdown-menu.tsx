@@ -3,24 +3,24 @@ import { Menu, Transition } from '@headlessui/react';
 import { Button, type ButtonProps } from '../button';
 import { cn } from '../utils/tailwind';
 
-export type DropdownMenuProps = {
+export type DropdownMenuProps = Readonly<{
   trigger: ReactNode;
   children: ReactNode;
   className?: string;
   align?: 'left' | 'right';
-};
+}>;
 
-export type DropdownMenuItemProps = {
+export type DropdownMenuItemProps = Readonly<{
   children: ReactNode;
   onClick?: () => void;
   disabled?: boolean;
   className?: string;
-};
+}>;
 
-export type DropdownMenuButtonProps = {
+export type DropdownMenuButtonProps = Readonly<{
   children: ReactNode;
   className?: string;
-};
+}>;
 
 function DropdownMenu({ trigger, children, className, align = 'right' }: DropdownMenuProps) {
   return (

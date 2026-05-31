@@ -21,7 +21,7 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 
-function Panel({ title, children }: { title: string; children?: React.ReactNode }) {
+function Panel({ title, children }: Readonly<{ title: string; children?: React.ReactNode }>) {
   return (
     <div className="rounded-lg border bg-background p-4">
       <div className="mb-2 text-sm font-medium">{title}</div>

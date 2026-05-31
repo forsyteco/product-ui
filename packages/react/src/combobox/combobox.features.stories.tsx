@@ -34,7 +34,7 @@ const options: ComboboxOption[] = [
 ];
 
 export const Basic: Story = {
-  render: () => {
+  render: function Render() {
     const [selected, setSelected] = useState<ComboboxOption | null>(null);
     return (
       <div className="w-64">
@@ -52,7 +52,7 @@ export const Basic: Story = {
 };
 
 export const WithInitialValue: Story = {
-  render: () => {
+  render: function Render() {
     const [selected, setSelected] = useState<ComboboxOption | null>(options[1]);
     return (
       <div className="w-64">
@@ -85,7 +85,7 @@ export const Disabled: Story = {
 };
 
 export const WithLeadingVisual: Story = {
-  render: () => {
+  render: function Render() {
     const [selected, setSelected] = useState<ComboboxOption | null>(options[0]);
     const showLeadingVisual = selected && selected.label === 'Apple';
 

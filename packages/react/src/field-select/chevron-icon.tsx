@@ -1,4 +1,4 @@
-export function ChevronIcon({ className }: { className?: string }) {
+export function ChevronIcon({ className }: Readonly<{ className?: string }>) {
   return (
     <svg
       className={className}

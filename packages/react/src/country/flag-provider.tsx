@@ -6,10 +6,10 @@ export type CountryFlagContextValue = {
 
 const CountryFlagContext = React.createContext<CountryFlagContextValue | null>(null);
 
-export type CountryFlagProviderProps = {
+export type CountryFlagProviderProps = Readonly<{
   getFlagUrl: (isoCode: string) => string | undefined;
   children: React.ReactNode;
-};
+}>;
 
 export function CountryFlagProvider({ getFlagUrl, children }: CountryFlagProviderProps) {
   const value = React.useMemo(() => ({ getFlagUrl }), [getFlagUrl]);

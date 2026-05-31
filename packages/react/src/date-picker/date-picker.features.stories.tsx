@@ -17,7 +17,7 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Controlled: Story = {
-  render: () => {
+  render: function Render() {
     const [value, setValue] = useState<Date | undefined>(new Date(2024, 0, 15));
     return <DatePicker value={value} onValueChange={setValue} />;
   },

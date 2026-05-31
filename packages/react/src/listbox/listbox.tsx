@@ -14,7 +14,7 @@ export type ListboxOption = {
   disabled?: boolean;
 };
 
-export type ListboxProps = {
+export type ListboxProps = Readonly<{
   options: ListboxOption[];
   value?: ListboxOption | null;
   defaultValue?: ListboxOption | null;
@@ -24,7 +24,7 @@ export type ListboxProps = {
   disabled?: boolean;
   error?: boolean;
   size?: InputSize;
-};
+}>;
 
 function Listbox({
   options,

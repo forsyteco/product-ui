@@ -16,7 +16,7 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const SettingsPage: Story = {
-  render: () => {
+  render: function Render() {
     const [selectedIndex, setSelectedIndex] = useState(0);
     return (
       <div className="max-w-2xl mx-auto p-6">
@@ -32,16 +32,18 @@ export const SettingsPage: Story = {
             <TabPanel>
               <div className="space-y-4">
                 <div>
-                  <label className="block text-base font-medium text-gray-700">Display Name</label>
+                  <label htmlFor="tabs-display-name" className="block text-base font-medium text-gray-700">Display Name</label>
                   <Input
+                    id="tabs-display-name"
                     type="text"
                     className="mt-1"
                     defaultValue="John Doe"
                   />
                 </div>
                 <div>
-                  <label className="block text-base font-medium text-gray-700">Email</label>
+                  <label htmlFor="tabs-email" className="block text-base font-medium text-gray-700">Email</label>
                   <Input
+                    id="tabs-email"
                     type="email"
                     className="mt-1"
                     defaultValue="john@example.com"
@@ -52,12 +54,12 @@ export const SettingsPage: Story = {
             <TabPanel>
               <div className="space-y-4">
                 <div>
-                  <label className="block text-base font-medium text-gray-700">Current Password</label>
-                  <Input type="password" className="mt-1" />
+                  <label htmlFor="tabs-current-password" className="block text-base font-medium text-gray-700">Current Password</label>
+                  <Input id="tabs-current-password" type="password" className="mt-1" />
                 </div>
                 <div>
-                  <label className="block text-base font-medium text-gray-700">New Password</label>
-                  <Input type="password" className="mt-1" />
+                  <label htmlFor="tabs-new-password" className="block text-base font-medium text-gray-700">New Password</label>
+                  <Input id="tabs-new-password" type="password" className="mt-1" />
                 </div>
                 <Button>Update Password</Button>
               </div>
@@ -66,17 +68,17 @@ export const SettingsPage: Story = {
               <div className="space-y-4">
                 <div className="flex items-center justify-between">
                   <div>
-                    <h3 className="text-base font-medium">Public Profile</h3>
+                    <label htmlFor="tabs-public-profile" className="text-base font-medium">Public Profile</label>
                     <p className="text-base text-gray-600">Make your profile visible to everyone</p>
                   </div>
-                  <input type="checkbox" className="rounded" />
+                  <input id="tabs-public-profile" type="checkbox" className="rounded" />
                 </div>
                 <div className="flex items-center justify-between">
                   <div>
-                    <h3 className="text-base font-medium">Email Notifications</h3>
+                    <label htmlFor="tabs-email-notifications" className="text-base font-medium">Email Notifications</label>
                     <p className="text-base text-gray-600">Receive email updates</p>
                   </div>
-                  <input type="checkbox" className="rounded" defaultChecked />
+                  <input id="tabs-email-notifications" type="checkbox" className="rounded" defaultChecked />
                 </div>
               </div>
             </TabPanel>

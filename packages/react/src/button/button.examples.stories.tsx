@@ -19,8 +19,8 @@ export const FormActions: Story = {
     <div className="p-6 max-w-md">
       <form className="space-y-4">
         <div>
-          <label className="block text-base font-medium text-gray-700 mb-1">Email</label>
-          <Input type="email" placeholder="you@example.com" />
+          <label htmlFor="form-actions-email" className="block text-base font-medium text-gray-700 mb-1">Email</label>
+          <Input id="form-actions-email" type="email" placeholder="you@example.com" />
         </div>
         <div className="flex justify-end gap-2">
           <Button variant="outline" type="button">

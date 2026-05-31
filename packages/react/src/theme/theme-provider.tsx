@@ -14,12 +14,12 @@ export type ThemeContextValue = {
 
 export const ThemeContext = createContext<ThemeContextValue | undefined>(undefined);
 
-export type ThemeProviderProps = {
+export type ThemeProviderProps = Readonly<{
   children: ReactNode;
   colourScheme?: ColourScheme;
   defaultMode?: ThemeMode;
   storageKey?: string;
-};
+}>;
 
 function ThemeProvider({
   children,
@@ -66,8 +66,8 @@ function ThemeProvider({
     const root = document.documentElement;
 
     // Expose selected colour scheme for CSS hooks
-    root.setAttribute('data-colour-scheme', colourSchemeState);
-    root.setAttribute('data-colour-mode', resolvedMode);
+    root.dataset.colourScheme = colourSchemeState;
+    root.dataset.colourMode = resolvedMode;
 
   }, [colourSchemeState, resolvedMode]);
 
@@ -90,7 +90,7 @@ function ThemeProvider({
 
     const applyMode = (isDark: boolean) => {
       const root = document.documentElement;
-      root.setAttribute('data-colour-mode', isDark ? 'dark' : 'light');
+      root.dataset.colourMode = isDark ? 'dark' : 'light';
     };
 
     const handleChange = () => applyMode(mediaQuery.matches);

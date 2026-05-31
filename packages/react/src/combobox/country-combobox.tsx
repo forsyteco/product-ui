@@ -42,7 +42,7 @@ const QUICK_SELECT_BUTTON_SIZE: Record<InputSize, IconOnlyButtonSize> = {
 };
 
 function createQuickSelectFlagIcon(isoCode: string) {
-  function QuickSelectFlagIcon({ className }: { className?: string }) {
+  function QuickSelectFlagIcon({ className }: Readonly<{ className?: string }>) {
     return <CountryFlag isoCode={isoCode} className={className} />;
   }
 
@@ -79,13 +79,13 @@ function CountryComboboxControl({
   onValidationError,
   preserveValidationOnNextChangeRef,
   onInputFocus,
-}: {
+}: Readonly<{
   options: CountryComboboxOption[];
   required?: boolean;
   onValidationError: (message?: string) => void;
   preserveValidationOnNextChangeRef: React.MutableRefObject<boolean>;
   onInputFocus?: () => void;
-}) {
+}>) {
   const { inputValue, selectedValue, selectValue } = useComboboxContext();
 
   const commitInputValue = React.useCallback(() => {
@@ -158,11 +158,11 @@ function CountryComboboxQuickSelectButton({
   option,
   disabled,
   size,
-}: {
+}: Readonly<{
   option: CountryComboboxOption;
   disabled?: boolean;
   size: InputSize;
-}) {
+}>) {
   const { selectValue } = useComboboxContext();
   const isoCode = resolveCountryCode(option);
 

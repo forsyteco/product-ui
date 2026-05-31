@@ -21,7 +21,7 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Fade: Story = {
-  render: () => {
+  render: function Render() {
     const [show, setShow] = useState(false);
     return (
       <>
@@ -37,7 +37,7 @@ export const Fade: Story = {
 };
 
 export const Slide: Story = {
-  render: () => {
+  render: function Render() {
     const [show, setShow] = useState(false);
     return (
       <>
@@ -61,7 +61,7 @@ export const Slide: Story = {
 };
 
 export const Scale: Story = {
-  render: () => {
+  render: function Render() {
     const [show, setShow] = useState(false);
     return (
       <>

@@ -88,7 +88,6 @@ function Root({
   placeholder = 'Search…',
   disabled = false,
   error,
-  invalid,
   clearable = true,
   minQueryLength = 1,
   loading = false,
@@ -98,7 +97,7 @@ function Root({
   emptyAfterThresholdText = 'No results',
   className,
   children,
-}: AutocompleteRootProps) {
+}: Readonly<AutocompleteRootProps>) {
   const inputId = React.useId();
   const isValueControlled = valueProp !== undefined;
   const isQueryControlled = queryProp !== undefined;
@@ -118,7 +117,7 @@ function Root({
 
   const inputValue = isQueryControlled ? queryProp : internalInputValue;
   const selectedValue = isValueControlled ? (valueProp ?? null) : internalValue;
-  const hasError = error ?? invalid ?? false;
+  const hasError = Boolean(error);
 
   const selectValue = React.useCallback(
     (nextValue: AutocompleteOption | null) => {
@@ -275,7 +274,7 @@ function Input({
   );
 }
 
-function LeadingIcon({ className }: { className?: string }) {
+function LeadingIcon({ className }: Readonly<{ className?: string }>) {
   return (
     <LeadingVisual>
       <SearchIcon className={clsx(shellStyles.icon, className)} />
@@ -404,7 +403,7 @@ function Hint({ className, ...props }: React.HTMLAttributes<HTMLParagraphElement
   return <p {...props} className={clsx(captionStyles.hint, className)} />;
 }
 
-function Error({ className, ...props }: React.HTMLAttributes<HTMLParagraphElement>) {
+function AutocompleteError({ className, ...props }: React.HTMLAttributes<HTMLParagraphElement>) {
   return <p {...props} className={clsx(captionStyles.error, className)} />;
 }
 
@@ -423,5 +422,5 @@ export const Autocomplete = {
   Empty,
   Loading,
   Hint,
-  Error,
+  Error: AutocompleteError,
 } as const;

@@ -23,7 +23,7 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Basic: Story = {
-  render: () => {
+  render: function Render() {
     const [isOpen, setIsOpen] = useState(false);
     return (
       <>
@@ -52,7 +52,7 @@ export const Basic: Story = {
 };
 
 export const WithForm: Story = {
-  render: () => {
+  render: function Render() {
     const [isOpen, setIsOpen] = useState(false);
     return (
       <>
@@ -67,12 +67,12 @@ export const WithForm: Story = {
             </DialogDescription>
             <form className="mt-4 space-y-4">
               <div>
-                <label className="block text-base font-medium text-gray-700">Name</label>
-                <Input type="text" className="mt-1" placeholder="Item name" />
+                <label htmlFor="dialog-item-name" className="block text-base font-medium text-gray-700">Name</label>
+                <Input id="dialog-item-name" type="text" className="mt-1" placeholder="Item name" />
               </div>
               <div>
-                <label className="block text-base font-medium text-gray-700">Description</label>
-                <Textarea className="mt-1" rows={3} placeholder="Describe the item" />
+                <label htmlFor="dialog-item-description" className="block text-base font-medium text-gray-700">Description</label>
+                <Textarea id="dialog-item-description" className="mt-1" rows={3} placeholder="Describe the item" />
               </div>
               <div className="flex justify-end gap-2">
                 <Button type="button" variant="outline" onClick={() => setIsOpen(false)}>

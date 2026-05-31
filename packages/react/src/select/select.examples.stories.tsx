@@ -17,10 +17,11 @@ export const CountrySelect: Story = {
     <div className="p-6 max-w-md">
       <form className="space-y-4">
         <div>
-          <label className="block text-base font-medium text-gray-700 mb-1">
+          <label htmlFor="country-select-example" className="block text-base font-medium text-gray-700 mb-1">
             Country
           </label>
           <Select
+            id="country-select-example"
             options={[
               { value: 'us', label: 'United States' },
               { value: 'uk', label: 'United Kingdom' },
@@ -31,10 +32,11 @@ export const CountrySelect: Story = {
           />
         </div>
         <div>
-          <label className="block text-base font-medium text-gray-700 mb-1">
+          <label htmlFor="state-select-example" className="block text-base font-medium text-gray-700 mb-1">
             State/Province
           </label>
           <Select
+            id="state-select-example"
             options={[
               { value: 'ny', label: 'New York' },
               { value: 'ca', label: 'California' },

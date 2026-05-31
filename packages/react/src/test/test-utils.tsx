@@ -9,7 +9,7 @@ function createTestFlagUrl(isoCode: string): string {
   return `data:image/svg+xml,${encodeURIComponent(svg)}`;
 }
 
-function TestProviders({ children }: { children: React.ReactNode }) {
+function TestProviders({ children }: Readonly<{ children: React.ReactNode }>) {
   return <CountryFlagProvider getFlagUrl={createTestFlagUrl}>{children}</CountryFlagProvider>;
 }
 

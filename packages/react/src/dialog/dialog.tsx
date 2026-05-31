@@ -2,27 +2,27 @@ import { type ReactNode } from 'react';
 import { Dialog as HeadlessDialog } from '@headlessui/react';
 import { cn } from '../utils/tailwind';
 
-export type DialogProps = {
+export type DialogProps = Readonly<{
   open: boolean;
   onClose: () => void;
   children: ReactNode;
   className?: string;
-};
+}>;
 
-export type DialogTitleProps = {
+export type DialogTitleProps = Readonly<{
   children: ReactNode;
   className?: string;
-};
+}>;
 
-export type DialogDescriptionProps = {
+export type DialogDescriptionProps = Readonly<{
   children: ReactNode;
   className?: string;
-};
+}>;
 
-export type DialogPanelProps = {
+export type DialogPanelProps = Readonly<{
   children: ReactNode;
   className?: string;
-};
+}>;
 
 function Dialog({ open, onClose, children, className }: DialogProps) {
   return (

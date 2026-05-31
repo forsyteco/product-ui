@@ -1,9 +1,17 @@
 import '@testing-library/jest-dom/vitest';
 
 class ResizeObserverMock {
-  observe() {}
-  unobserve() {}
-  disconnect() {}
+  observe() {
+    return undefined;
+  }
+
+  unobserve() {
+    return undefined;
+  }
+
+  disconnect() {
+    return undefined;
+  }
 }
 
 // @ts-expect-error - test environment shim

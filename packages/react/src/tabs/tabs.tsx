@@ -2,33 +2,33 @@ import { type ReactNode } from 'react';
 import { Tab as HeadlessTab } from '@headlessui/react';
 import { cn } from '../utils/tailwind';
 
-export type TabsProps = {
+export type TabsProps = Readonly<{
   children: ReactNode;
   defaultIndex?: number;
   selectedIndex?: number;
   onChange?: (index: number) => void;
   className?: string;
-};
+}>;
 
-export type TabListProps = {
+export type TabListProps = Readonly<{
   children: ReactNode;
   className?: string;
-};
+}>;
 
-export type TabProps = {
+export type TabProps = Readonly<{
   children: ReactNode;
   className?: string;
-};
+}>;
 
-export type TabPanelsProps = {
+export type TabPanelsProps = Readonly<{
   children: ReactNode;
   className?: string;
-};
+}>;
 
-export type TabPanelProps = {
+export type TabPanelProps = Readonly<{
   children: ReactNode;
   className?: string;
-};
+}>;
 
 function Tabs({ children, defaultIndex, selectedIndex, onChange, className }: TabsProps) {
   return (

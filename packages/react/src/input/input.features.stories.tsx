@@ -43,7 +43,7 @@ export const Disabled: Story = {
   ),
 };
 
-export const Error: Story = {
+export const ErrorState: Story = {
   render: () => (
     <InputFeatureLayout>
       <Input error defaultValue="Invalid value" aria-label="Error input" />
@@ -261,7 +261,7 @@ export const WithTooltipDirection: Story = {
 
 const ukFlagSrc = 'https://cdn.jsdelivr.net/npm/twemoji@latest/2/svg/1f1ec-1f1e7.svg';
 
-function UkFlagIcon({ className }: { className?: string }) {
+function UkFlagIcon({ className }: Readonly<{ className?: string }>) {
   return <img src={ukFlagSrc} alt="" aria-hidden className={className} />;
 }
 
@@ -306,7 +306,7 @@ export const WithTrailingVisual: Story = {
 };
 
 export const Currency: Story = {
-  render: () => {
+  render: function Render() {
     const [valueDefault, setValueDefault] = useState<number | undefined>();
     const [valueClamped, setValueClamped] = useState<number | undefined>(5);
     const [valueLocale, setValueLocale] = useState<number | undefined>(1234.56);

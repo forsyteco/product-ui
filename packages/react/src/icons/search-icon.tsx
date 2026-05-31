@@ -1,6 +1,6 @@
 import type { IconProps } from './icon-props';
 
-export function SearchIcon({ className }: IconProps) {
+export function SearchIcon({ className }: Readonly<IconProps>) {
   return (
     <svg className={className} viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
       <path

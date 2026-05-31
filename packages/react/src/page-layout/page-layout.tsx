@@ -76,14 +76,14 @@ function usePageLayoutContext() {
  * PageLayout root
  * ------------------------------------------------------------------------------------------------- */
 
-export type PageLayoutProps = {
+export type PageLayoutProps = Readonly<{
   containerWidth?: ContainerWidth
   padding?: Spacing
   columnGap?: Gap
   rowGap?: Gap
   className?: string
   children: React.ReactNode
-}
+}>
 
 export function PageLayout({
   containerWidth = 'xlarge',
@@ -104,10 +104,10 @@ export function PageLayout({
  * Shared a11y props
  * ------------------------------------------------------------------------------------------------- */
 
-type A11yProps = {
+type A11yProps = Readonly<{
   ariaLabel?: string
   ariaLabelledby?: string
-}
+}>
 
 /* -------------------------------------------------------------------------------------------------
  * Section (container + padding wrapper)
@@ -152,7 +152,7 @@ type HeaderFooterProps = A11yProps &
     divider?: Divider
   }
 
-function DividerBar({ divider }: { divider: Divider }) {
+function DividerBar({ divider }: Readonly<{ divider: Divider }>) {
   if (divider === 'none') return null
   return <div className={cn('w-full', dividerElClass[divider])} aria-hidden="true" />
 }

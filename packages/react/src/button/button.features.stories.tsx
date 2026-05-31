@@ -64,7 +64,7 @@ export const Disabled: Story = {
 };
 
 export const StatesAndBehaviors: Story = {
-  render: () => {
+  render: function Render() {
     return (
       <div className="flex flex-col gap-4">
         <div className="flex items-center gap-3">
@@ -116,23 +116,25 @@ const LongDelayTooltipDemo = () => {
   };
 
   return (
-    <div
-      onMouseEnter={() => {
-        clear();
-        timerRef.current = window.setTimeout(() => setShow(true), 800);
-      }}
-      onMouseLeave={() => {
-        clear();
-        setShow(false);
-      }}
-      className="relative"
-    >
-      <Button description="Tooltip after delay">Long delayed tooltip</Button>
+    <span className="relative inline-block">
+      <Button
+        description="Tooltip after delay"
+        onMouseEnter={() => {
+          clear();
+          timerRef.current = window.setTimeout(() => setShow(true), 800);
+        }}
+        onMouseLeave={() => {
+          clear();
+          setShow(false);
+        }}
+      >
+        Long delayed tooltip
+      </Button>
       {show ? (
         <span className="absolute left-1/2 top-full mt-2 -translate-x-1/2 rounded bg-black px-2 py-1 text-xs text-white">
           Tooltip after delay
         </span>
       ) : null}
-    </div>
+    </span>
   );
 };

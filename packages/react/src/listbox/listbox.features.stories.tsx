@@ -32,7 +32,7 @@ const options: ListboxOption[] = [
 ];
 
 export const Basic: Story = {
-  render: () => {
+  render: function Render() {
     const [selected, setSelected] = useState<ListboxOption | null>(null);
     return (
       <div className="w-64">
@@ -47,7 +47,7 @@ export const Basic: Story = {
 };
 
 export const WithInitialValue: Story = {
-  render: () => {
+  render: function Render() {
     const [selected, setSelected] = useState<ListboxOption | null>(options[1]);
     return (
       <div className="w-64">

@@ -1,5 +1,8 @@
 # Forsyte Product UI
 
+[![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=forsyteco_product-ui&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=forsyteco_product-ui)
+[![Coverage](https://sonarcloud.io/api/project_badges/measure?project=forsyteco_product-ui&metric=coverage)](https://sonarcloud.io/summary/new_code?id=forsyteco_product-ui)
+
 Monorepo for Forsyte’s published UI packages: a **React 19** design-system component library and an optional **MCP** server. Built with TypeScript, Turborepo, Vite, Vitest, and Storybook.
 
 ## Packages

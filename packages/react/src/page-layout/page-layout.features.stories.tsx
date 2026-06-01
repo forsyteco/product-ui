@@ -50,7 +50,7 @@ export const StickyPane: Story = {
                 <PageLayoutContent className="lg:col-span-8">
                     <div className="grid gap-4">
                         {Array.from({ length: 12 }).map((_, i) => (
-                            <Card key={i} title={`Content ${i + 1}`}>
+                            <Card key={`content-${i + 1}`} title={`Content ${i + 1}`}>
                                 Lots of content to enable scrolling.
                             </Card>
                         ))}
@@ -94,7 +94,7 @@ export const ResizablePane: Story = {
                 <PageLayoutContent className="lg:col-span-8">
                     <div className="grid gap-4">
                         {Array.from({ length: 6 }).map((_, i) => (
-                            <Card key={i} title={`Main ${i + 1}`}>
+                            <Card key={`main-${i + 1}`} title={`Main ${i + 1}`}>
                                 Resize the pane on the right (desktop widths).
                             </Card>
                         ))}

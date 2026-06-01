@@ -18,6 +18,9 @@ const MONTH_NAMES = [
   'December',
 ] as const;
 
+const SLASH_DATE_PATTERN = /^(\d{1,2})\/(\d{1,2})\/(\d{2,4})$/;
+const ISO_DATE_PATTERN = /^(\d{4})-(\d{1,2})-(\d{1,2})$/;
+
 type DateComponents = {
   day: number;
   month: number;
@@ -51,7 +54,7 @@ function buildDateFromComponents({ day, month, year }: DateComponents) {
 }
 
 function parseDayMonthYearComponents(trimmed: string, digitsOnly: string): DateComponents | null {
-  const slashMatch = trimmed.match(/^(\d{1,2})\/(\d{1,2})\/(\d{2,4})$/);
+  const slashMatch = SLASH_DATE_PATTERN.exec(trimmed);
   if (slashMatch) {
     const yearToken = slashMatch[3];
     const year =
@@ -79,7 +82,7 @@ function parseDayMonthYearComponents(trimmed: string, digitsOnly: string): DateC
 }
 
 function parseMonthDayYearComponents(trimmed: string): DateComponents | null {
-  const slashMatch = trimmed.match(/^(\d{1,2})\/(\d{1,2})\/(\d{2,4})$/);
+  const slashMatch = SLASH_DATE_PATTERN.exec(trimmed);
   if (!slashMatch) {
     return null;
   }
@@ -95,7 +98,7 @@ function parseMonthDayYearComponents(trimmed: string): DateComponents | null {
 }
 
 function parseIsoComponents(trimmed: string): DateComponents | null {
-  const isoMatch = trimmed.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);
+  const isoMatch = ISO_DATE_PATTERN.exec(trimmed);
   if (!isoMatch) {
     return null;
   }

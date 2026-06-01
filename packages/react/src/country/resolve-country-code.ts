@@ -18,7 +18,7 @@ export function resolveCountryCode(source: CountryResolvable): string | null {
     return source.isoCode.toUpperCase();
   }
 
-  for (const candidate of [source.value, source.id !== undefined ? String(source.id) : undefined]) {
+  for (const candidate of [source.value, source.id === undefined ? undefined : String(source.id)]) {
     if (candidate && /^[a-zA-Z]{2}$/.test(candidate)) {
       return candidate.toUpperCase();
     }

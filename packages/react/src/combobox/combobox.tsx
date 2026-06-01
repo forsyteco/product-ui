@@ -76,25 +76,25 @@ export type ComboboxRootProps = {
   children: React.ReactNode;
 };
 
-function Root({
-  options,
-  value: valueProp,
-  defaultValue = null,
-  onChange,
-  query: queryProp,
-  defaultQuery = '',
-  onQueryChange,
-  placeholder = 'Select an option…',
-  disabled = false,
-  error,
-  invalid,
-  clearable = true,
-  size = 'default',
-  filterFn,
-  renderOption,
-  className,
-  children,
-}: Readonly<ComboboxRootProps>) {
+function Root(props: Readonly<ComboboxRootProps>) {
+  const {
+    options,
+    value: valueProp,
+    defaultValue = null,
+    onChange,
+    query: queryProp,
+    defaultQuery = '',
+    onQueryChange,
+    placeholder = 'Select an option…',
+    disabled = false,
+    error,
+    clearable = true,
+    size = 'default',
+    filterFn,
+    renderOption,
+    className,
+    children,
+  } = props;
   const inputId = React.useId();
   const isValueControlled = valueProp !== undefined;
   const isQueryControlled = queryProp !== undefined;
@@ -115,7 +115,9 @@ function Root({
   const inputValue = isQueryControlled ? queryProp : internalInputValue;
   const selectedValue = isValueControlled ? (valueProp ?? null) : internalValue;
 
-  const hasError = error ?? invalid ?? false;
+  const hasError =
+    error ??
+    (Object.hasOwn(props, 'invalid') ? Boolean((props as { invalid?: boolean }).invalid) : false);
 
   const selectValue = React.useCallback(
     (nextValue: ComboboxOption | null) => {

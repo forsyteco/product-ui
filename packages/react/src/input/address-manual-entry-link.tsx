@@ -2,10 +2,10 @@ import { clsx } from 'clsx';
 
 import styles from './address-form-example.module.css';
 
-type AddressManualEntryLinkProps = {
+type AddressManualEntryLinkProps = Readonly<{
   onClick: () => void;
   className?: string;
-};
+}>;
 
 export function AddressManualEntryLink({ onClick, className }: AddressManualEntryLinkProps) {
   return (

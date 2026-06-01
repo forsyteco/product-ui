@@ -65,7 +65,7 @@ export const createDeferredPromise = <T,>() => {
 function getColumnHeaderElement(columnName: string): HTMLElement {
   const header = screen.getByText(columnName).closest('th, [role="columnheader"]');
   if (!(header instanceof HTMLElement)) {
-    throw new Error(`Column header not found for "${columnName}"`);
+    throw new TypeError(`Column header not found for "${columnName}"`);
   }
   return header;
 }

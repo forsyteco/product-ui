@@ -1,6 +1,6 @@
 const DEFAULT_DECIMAL_SCALE = 2;
 
-const stripCommas = (value: string) => value.replace(/,/g, '');
+const stripCommas = (value: string) => value.replaceAll(',', '');
 
 export function formatCurrencyInputNumber(
   amount?: number,

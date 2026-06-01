@@ -106,7 +106,7 @@ function buildMergedCalendarProps({
 }
 
 function createCalendarSelectHandler(
-  validateDate: (date: Date) => string | undefined,
+  validateDate: (date: Date) => string | null | undefined,
   setSelectedDate: (nextValue?: Date) => void,
   setOpen: React.Dispatch<React.SetStateAction<boolean>>
 ) {

@@ -2,7 +2,7 @@ import { useState, useMemo } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { DataTable } from './data-table';
 import { ROW_INTERACTION } from './constants';
-import type { DataTableColumn, SortState, FilterState } from './types';
+import type { DataTableColumn, SortState, FilterState, DataTableColorConfig } from './types';
 import { queryData } from './stories/mock-data-service';
 import { DateCell } from './components/date-cell';
 import { NameCell } from './components/name-cell';
@@ -322,8 +322,6 @@ export const RiskAssessmentsTable: Story = {
 };
 
 // ============ Custom Colors Override Example ============
-
-import type { DataTableColorConfig } from './types';
 
 // Example showing how to override the default color config with a blue theme
 const blueThemeColorConfig: DataTableColorConfig = {

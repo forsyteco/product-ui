@@ -7,7 +7,7 @@ describe('Sonner', () => {
   describe('when a toast is triggered', () => {
     it('should render the toast message', async () => {
       // Arrange
-      Object.defineProperty(window, 'matchMedia', {
+      Object.defineProperty(globalThis.window, 'matchMedia', {
         writable: true,
         value: (query: string) => ({
           matches: false,

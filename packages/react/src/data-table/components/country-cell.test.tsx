@@ -110,7 +110,7 @@ describe('CountryCell', () => {
 
       // Act
       act(() => {
-        fireEvent.error(img!);
+        if (img) fireEvent.error(img);
       });
 
       // Assert
@@ -124,7 +124,7 @@ describe('CountryCell', () => {
 
       // Act
       act(() => {
-        fireEvent.error(img!);
+        if (img) fireEvent.error(img);
       });
 
       // Assert

@@ -87,7 +87,7 @@ export const Disabled: Story = {
 export const WithLeadingVisual: Story = {
   render: function Render() {
     const [selected, setSelected] = useState<ComboboxOption | null>(options[0]);
-    const showLeadingVisual = selected && selected.label === 'Apple';
+    const showLeadingVisual = selected?.label === 'Apple';
 
     return (
       <div className="w-64">

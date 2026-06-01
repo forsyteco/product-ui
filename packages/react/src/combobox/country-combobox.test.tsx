@@ -37,7 +37,6 @@ describe('CountryCombobox', () => {
 
     it('should show the selected flag in the input', async () => {
       // Arrange
-      const user = userEvent.setup();
       const handleChange = vi.fn();
       render(
         <CountryCombobox

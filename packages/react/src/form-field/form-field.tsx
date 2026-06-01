@@ -3,6 +3,7 @@ import {
   createContext,
   useContext,
   useId,
+  useMemo,
   type ComponentPropsWithoutRef,
   type ReactElement,
   type ReactNode,
@@ -36,9 +37,13 @@ function FormFieldRoot({ className, children, ...props }: FormFieldProps) {
   const fieldId = useId();
   const descriptionId = `${fieldId}-description`;
   const errorId = `${fieldId}-error`;
+  const contextValue = useMemo(
+    () => ({ fieldId, descriptionId, errorId }),
+    [fieldId, descriptionId, errorId]
+  );
 
   return (
-    <FormFieldContext.Provider value={{ fieldId, descriptionId, errorId }}>
+    <FormFieldContext.Provider value={contextValue}>
       <div className={clsx(styles.root, className)} {...props}>
         {children}
       </div>

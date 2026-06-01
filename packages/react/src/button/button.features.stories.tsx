@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Bell, Inbox } from 'lucide-react';
+import { Inbox } from 'lucide-react';
 import { Button } from './button';
 
 const meta = {
@@ -121,7 +121,7 @@ const LongDelayTooltipDemo = () => {
         description="Tooltip after delay"
         onMouseEnter={() => {
           clear();
-          timerRef.current = window.setTimeout(() => setShow(true), 800);
+          timerRef.current = globalThis.setTimeout(() => setShow(true), 800);
         }}
         onMouseLeave={() => {
           clear();

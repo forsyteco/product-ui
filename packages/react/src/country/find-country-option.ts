@@ -31,9 +31,9 @@ export function findCountryOption<T extends CountryOptionLike>(
       const candidates = [
         option.isoCode?.toLowerCase(),
         option.value?.toLowerCase(),
-        option.id !== undefined ? String(option.id).toLowerCase() : undefined,
+        option.id === undefined ? undefined : String(option.id).toLowerCase(),
       ];
-      return candidates.some((candidate) => candidate === lowerInput);
+      return candidates.includes(lowerInput);
     });
     if (byCode) {
       return byCode;

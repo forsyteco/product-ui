@@ -19,16 +19,20 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
+function formatRangeLabel(range: DateRange | undefined): string {
+  if (!range?.from) return 'Select a date range';
+  const fromLabel = dayjs(range.from).format('DD MMM YYYY');
+  if (range.to) {
+    return `${fromLabel} – ${dayjs(range.to).format('DD MMM YYYY')}`;
+  }
+  return `${fromLabel} – …`;
+}
+
 export const RangePickerInCard: Story = {
   render: function Render() {
     const [range, setRange] = useState<DateRange | undefined>();
 
-    const label =
-      range?.from && range?.to
-        ? `${dayjs(range.from).format('DD MMM YYYY')} – ${dayjs(range.to).format('DD MMM YYYY')}`
-        : range?.from
-          ? `${dayjs(range.from).format('DD MMM YYYY')} – …`
-          : 'Select a date range';
+    const label = formatRangeLabel(range);
 
     return (
       <Card className={storyStyles.exampleCard}>

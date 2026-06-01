@@ -1,4 +1,12 @@
-import { type ReactNode, createContext, useContext, useEffect, useState } from 'react';
+import {
+  type ReactNode,
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useState,
+} from 'react';
 
 export type ColourScheme = 'yellow' | 'blue';
 
@@ -28,14 +36,14 @@ function ThemeProvider({
   storageKey = 'forsyteco-theme',
 }: ThemeProviderProps) {
   const [colourSchemeState, setColourSchemeState] = useState<ColourScheme>(() => {
-    if (typeof window === 'undefined') return colourScheme;
-    const stored = localStorage.getItem(`${storageKey}-colour-scheme`);
+    if (globalThis.window === undefined) return colourScheme;
+    const stored = globalThis.localStorage.getItem(`${storageKey}-colour-scheme`);
     return (stored as ColourScheme) || colourScheme;
   });
 
   const [mode, setModeState] = useState<ThemeMode>(() => {
-    if (typeof window === 'undefined') return defaultMode;
-    const stored = localStorage.getItem(`${storageKey}-mode`);
+    if (globalThis.window === undefined) return defaultMode;
+    const stored = globalThis.localStorage.getItem(`${storageKey}-mode`);
     return (stored as ThemeMode) || defaultMode;
   });
 
@@ -54,15 +62,15 @@ function ThemeProvider({
 
   const resolvedMode: 'light' | 'dark' = (() => {
     if (mode === 'system') {
-      if (typeof window === 'undefined') return 'light';
-      return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      if (globalThis.window === undefined) return 'light';
+      return globalThis.window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
     }
     return mode;
   })();
 
   // Set attributes on mount and when they change
   useEffect(() => {
-    if (typeof window === 'undefined') return;
+    if (globalThis.window === undefined) return;
     const root = document.documentElement;
 
     // Expose selected colour scheme for CSS hooks
@@ -73,20 +81,20 @@ function ThemeProvider({
 
   // Persist to storage
   useEffect(() => {
-    if (typeof window === 'undefined') return;
-    localStorage.setItem(`${storageKey}-colour-scheme`, colourSchemeState);
+    if (globalThis.window === undefined) return;
+    globalThis.localStorage.setItem(`${storageKey}-colour-scheme`, colourSchemeState);
   }, [colourSchemeState, storageKey]);
 
   useEffect(() => {
-    if (typeof window === 'undefined') return;
-    localStorage.setItem(`${storageKey}-mode`, mode);
+    if (globalThis.window === undefined) return;
+    globalThis.localStorage.setItem(`${storageKey}-mode`, mode);
   }, [mode, storageKey]);
 
   // Track system changes when in system mode
   useEffect(() => {
-    if (mode !== 'system' || typeof window === 'undefined') return;
+    if (mode !== 'system' || globalThis.window === undefined) return;
 
-    const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
+    const mediaQuery = globalThis.window.matchMedia('(prefers-color-scheme: dark)');
 
     const applyMode = (isDark: boolean) => {
       const root = document.documentElement;
@@ -102,24 +110,27 @@ function ThemeProvider({
     return () => mediaQuery.removeEventListener('change', handleChange);
   }, [mode]);
 
-  const setColourScheme = (newScheme: ColourScheme) => {
+  const setColourScheme = useCallback((newScheme: ColourScheme) => {
     setColourSchemeState(newScheme);
-  };
+  }, []);
 
-  const setMode = (newMode: ThemeMode) => {
+  const setMode = useCallback((newMode: ThemeMode) => {
     setModeState(newMode);
-  };
+  }, []);
+
+  const contextValue = useMemo(
+    () => ({
+      colourScheme: colourSchemeState,
+      mode,
+      setColourScheme,
+      setMode,
+      resolvedMode,
+    }),
+    [colourSchemeState, mode, setColourScheme, setMode, resolvedMode]
+  );
 
   return (
-    <ThemeContext.Provider
-      value={{
-        colourScheme: colourSchemeState,
-        mode,
-        setColourScheme,
-        setMode,
-        resolvedMode,
-      }}
-    >
+    <ThemeContext.Provider value={contextValue}>
       {children}
     </ThemeContext.Provider>
   );

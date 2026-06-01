@@ -23,12 +23,12 @@ function highlightQuery(text: string, query: string) {
     return text;
   }
 
-  const safeQuery = trimmed.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const safeQuery = trimmed.replace(new RegExp(String.raw`[.*+?^${}()|[\]\\]`, 'g'), '\\$&');
   const parts = text.split(new RegExp(`(${safeQuery})`, 'gi'));
 
   return parts.map((part, index) =>
     new RegExp(safeQuery, 'i').test(part) ? (
-      <span key={index} className={styles.addressOptionHighlight}>
+      <span key={`${part}-${index}`} className={styles.addressOptionHighlight}>
         {part}
       </span>
     ) : (
@@ -91,7 +91,7 @@ function ManualAddressFields({
         <FormField.Control describedBy="none">
           <div className={styles.streetLines}>
             {streetLines.map((line, index) => (
-              <div key={index} className={styles.streetLineRow}>
+              <div key={`street-line-${index}-${line}`} className={styles.streetLineRow}>
                 <Input
                   type="text"
                   value={line}
@@ -253,7 +253,7 @@ export function AddressFormExample() {
         <FormField>
           <FormField.Label>Search address</FormField.Label>
           <FormField.Control describedBy="none">
-            <div className={styles.findAddressControl} role="group" aria-label="Search address">
+            <fieldset className={styles.findAddressControl} aria-label="Search address">
               <Autocomplete.Root
                 options={mockAddressAutocompleteOptions}
                 query={searchQuery}
@@ -280,7 +280,7 @@ export function AddressFormExample() {
                   setIsManualEntry(true);
                 }}
               />
-            </div>
+            </fieldset>
           </FormField.Control>
         </FormField>
       ) : null}

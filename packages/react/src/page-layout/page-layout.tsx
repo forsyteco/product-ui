@@ -93,8 +93,13 @@ export function PageLayout({
   className,
   children,
 }: PageLayoutProps) {
+  const contextValue = React.useMemo(
+    () => ({ containerWidth, padding, columnGap, rowGap }),
+    [containerWidth, padding, columnGap, rowGap]
+  );
+
   return (
-    <PageLayoutContext.Provider value={{ containerWidth, padding, columnGap, rowGap }}>
+    <PageLayoutContext.Provider value={contextValue}>
       <div className={cn('w-full', className)}>{children}</div>
     </PageLayoutContext.Provider>
   )
@@ -349,7 +354,7 @@ export const PageLayoutPane = React.forwardRef<HTMLDivElement, PageLayoutPanePro
     React.useEffect(() => {
       if (!resizable || !widthStorageKey) return
       try {
-        const raw = window.localStorage.getItem(widthStorageKey)
+        const raw = globalThis.localStorage.getItem(widthStorageKey)
         if (!raw) return
         const n = Number(raw)
         if (Number.isFinite(n) && n >= minWidth) setPaneWidth(n)
@@ -362,7 +367,7 @@ export const PageLayoutPane = React.forwardRef<HTMLDivElement, PageLayoutPanePro
     React.useEffect(() => {
       if (!resizable || !widthStorageKey || paneWidth == null) return
       try {
-        window.localStorage.setItem(widthStorageKey, String(paneWidth))
+        globalThis.localStorage.setItem(widthStorageKey, String(paneWidth))
       } catch {
         // ignore
       }
@@ -441,11 +446,10 @@ export const PageLayoutPane = React.forwardRef<HTMLDivElement, PageLayoutPanePro
         </aside>
 
         {resizable ? (
-          <div
-            role="separator"
+          <hr
             aria-orientation="vertical"
             className={cn(
-              'absolute top-0 h-full w-2 cursor-col-resize select-none',
+              'absolute top-0 h-full w-2 cursor-col-resize select-none border-0',
               position === 'end' ? 'left-0 -ml-1' : 'right-0 -mr-1',
               'hover:bg-border/60'
             )}

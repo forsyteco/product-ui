@@ -1,5 +1,4 @@
 import * as React from 'react';
-import { clsx } from 'clsx';
 
 import { Button, type IconOnlyButtonSize } from '../button';
 import { findCountryOption } from '../country/find-country-option';
@@ -49,7 +48,7 @@ function createQuickSelectFlagIcon(isoCode: string) {
   return QuickSelectFlagIcon;
 }
 
-function renderCountryOption(option: CountryComboboxOption) {
+function renderCountryOption(option: ComboboxOption) {
   return <CountryOptionLabel option={option} />;
 }
 
@@ -260,7 +259,7 @@ function CountryCombobox({
       onChange={handleChange}
       onQueryChange={handleQueryChange}
       className={className}
-      renderOption={(option) => renderCountryOption(option as CountryComboboxOption)}
+      renderOption={renderCountryOption}
     >
       {label ? <Combobox.Label>{label}</Combobox.Label> : null}
       {control}

@@ -41,7 +41,8 @@ jobs:
     permissions:
       contents: read
       pull-requests: read
-    secrets: inherit
+    secrets:
+      SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
     uses: ./.github/workflows/sonarcloud.yml
 
   deploy-storybook:

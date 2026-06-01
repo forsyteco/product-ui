@@ -1,5 +1,5 @@
 import { Fragment, type ReactNode } from 'react';
-import { Menu, Transition } from '@headlessui/react';
+import { Menu, MenuButton, MenuItem, MenuItems, Transition } from '@headlessui/react';
 import { Button, type ButtonProps } from '../button';
 import { cn } from '../utils/tailwind';
 
@@ -25,7 +25,7 @@ export type DropdownMenuButtonProps = Readonly<{
 function DropdownMenu({ trigger, children, className, align = 'right' }: DropdownMenuProps) {
   return (
     <Menu as="div" className={cn('relative inline-block text-left', className)}>
-      <Menu.Button as={Fragment}>{trigger}</Menu.Button>
+      <MenuButton as={Fragment}>{trigger}</MenuButton>
       <Transition
         enter="transition ease-out duration-100"
         enterFrom="transform opacity-0 scale-95"
@@ -34,14 +34,14 @@ function DropdownMenu({ trigger, children, className, align = 'right' }: Dropdow
         leaveFrom="transform opacity-100 scale-100"
         leaveTo="transform opacity-0 scale-95"
       >
-        <Menu.Items
+        <MenuItems
           className={cn(
             'absolute z-10 mt-2 w-56 origin-top-right rounded-md bg-background shadow-lg ring-1 ring-border focus:outline-none',
             align === 'left' ? 'left-0' : 'right-0'
           )}
         >
           <div className="py-1">{children}</div>
-        </Menu.Items>
+        </MenuItems>
       </Transition>
     </Menu>
   );
@@ -49,8 +49,8 @@ function DropdownMenu({ trigger, children, className, align = 'right' }: Dropdow
 
 export function DropdownMenuItem({ children, onClick, disabled, className }: DropdownMenuItemProps) {
   return (
-    <Menu.Item disabled={disabled}>
-      {({ active }) => (
+    <MenuItem disabled={disabled}>
+      {({ focus }) => (
         <Button
           type="button"
           variant="ghost"
@@ -58,15 +58,15 @@ export function DropdownMenuItem({ children, onClick, disabled, className }: Dro
           disabled={disabled}
           className={cn(
             'w-full justify-start rounded-none px-4 py-2 text-left disabled:cursor-not-allowed',
-            active && 'bg-accent text-accent-foreground hover:bg-accent',
-            !active && 'hover:bg-muted',
+            focus && 'bg-accent text-accent-foreground hover:bg-accent',
+            !focus && 'hover:bg-muted',
             className
           )}
         >
           {children}
         </Button>
       )}
-    </Menu.Item>
+    </MenuItem>
   );
 }
 
@@ -76,16 +76,15 @@ export function DropdownMenuButton({
   ...props
 }: DropdownMenuButtonProps & Omit<ButtonProps, 'as'>) {
   return (
-    <Menu.Button
+    <MenuButton
       as={Button}
       variant="outline"
       className={cn('w-full justify-center gap-x-1.5', className)}
       {...props}
     >
       {children}
-    </Menu.Button>
+    </MenuButton>
   );
 }
 
 export { DropdownMenu };
-

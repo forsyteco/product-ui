@@ -1,4 +1,3 @@
-import type { ReactNode } from 'react';
 import { cn } from '../../utils/tailwind';
 import type { DataTableColumn, SortState, FilterState, SortDirection, DataTableColorConfig } from '../types';
 import { ROW_INTERACTION, type RowInteractionMode } from '../constants';
@@ -138,7 +137,7 @@ function TableHeader<TData>({
               onClick={() => handleSort(column)}
             >
               <div className="flex items-center gap-2">
-                <span>{column.header as ReactNode}</span>
+                <span>{column.header}</span>
                 {column.sortable && (
                   <SortIndicator
                     direction={sortDirection}

@@ -64,7 +64,7 @@ function useSelectedCountryFlag() {
     return null;
   }
 
-  const isoCode = resolveCountryCode(selectedValue as CountryComboboxOption);
+  const isoCode = resolveCountryCode(selectedValue);
   if (!isoCode) {
     return null;
   }
@@ -82,7 +82,7 @@ function CountryComboboxControl({
   options: CountryComboboxOption[];
   required?: boolean;
   onValidationError: (message?: string) => void;
-  preserveValidationOnNextChangeRef: React.MutableRefObject<boolean>;
+  preserveValidationOnNextChangeRef: React.RefObject<boolean>;
   onInputFocus?: () => void;
 }>) {
   const { inputValue, selectedValue, selectValue } = useComboboxContext();

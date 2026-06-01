@@ -3,7 +3,7 @@ import type { ReactNode, SVGProps } from 'react';
 type IconProps = SVGProps<SVGSVGElement>;
 
 function createIcon(displayName: string, path: ReactNode, viewBox = '0 0 24 24') {
-  function Icon({ className, ...props }: IconProps) {
+  function Icon({ className, ...props }: Readonly<IconProps>) {
     return (
       <svg
         className={className}

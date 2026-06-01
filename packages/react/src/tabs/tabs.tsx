@@ -1,5 +1,11 @@
 import { type ReactNode } from 'react';
-import { Tab as HeadlessTab } from '@headlessui/react';
+import {
+  Tab as HeadlessTab,
+  TabGroup,
+  TabList as HeadlessTabList,
+  TabPanel as HeadlessTabPanel,
+  TabPanels as HeadlessTabPanels,
+} from '@headlessui/react';
 import { cn } from '../utils/tailwind';
 
 export type TabsProps = Readonly<{
@@ -33,27 +39,27 @@ export type TabPanelProps = Readonly<{
 function Tabs({ children, defaultIndex, selectedIndex, onChange, className }: TabsProps) {
   return (
     <div className={cn('w-full', className)}>
-      <HeadlessTab.Group
+      <TabGroup
         defaultIndex={defaultIndex}
         selectedIndex={selectedIndex}
         onChange={onChange}
       >
         {children}
-      </HeadlessTab.Group>
+      </TabGroup>
     </div>
   );
 }
 
 export function TabList({ children, className }: TabListProps) {
   return (
-    <HeadlessTab.List
+    <HeadlessTabList
       className={cn(
         'flex space-x-1 rounded-xl bg-gray-100 p-1',
         className
       )}
     >
       {children}
-    </HeadlessTab.List>
+    </HeadlessTabList>
   );
 }
 
@@ -78,15 +84,15 @@ export function Tab({ children, className }: TabProps) {
 
 export function TabPanels({ children, className }: TabPanelsProps) {
   return (
-    <HeadlessTab.Panels className={cn('mt-2', className)}>
+    <HeadlessTabPanels className={cn('mt-2', className)}>
       {children}
-    </HeadlessTab.Panels>
+    </HeadlessTabPanels>
   );
 }
 
 export function TabPanel({ children, className }: TabPanelProps) {
   return (
-    <HeadlessTab.Panel
+    <HeadlessTabPanel
       className={cn(
         'rounded-xl bg-white p-3',
         'ring-white ring-opacity-60 ring-offset-2 ring-offset-blue-400 focus:outline-none focus:ring-2',
@@ -94,9 +100,8 @@ export function TabPanel({ children, className }: TabPanelProps) {
       )}
     >
       {children}
-    </HeadlessTab.Panel>
+    </HeadlessTabPanel>
   );
 }
 
 export { Tabs };
-

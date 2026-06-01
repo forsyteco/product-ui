@@ -41,7 +41,7 @@ function ThemeProvider({
     return (stored as ColourScheme) || colourScheme;
   });
 
-  const [mode, setModeState] = useState<ThemeMode>(() => {
+  const [mode, setMode] = useState<ThemeMode>(() => {
     if (globalThis.window === undefined) return defaultMode;
     const stored = globalThis.localStorage.getItem(`${storageKey}-mode`);
     return (stored as ThemeMode) || defaultMode;
@@ -57,7 +57,7 @@ function ThemeProvider({
   }, [colourScheme]);
 
   useEffect(() => {
-    setModeState(defaultMode);
+    setMode(defaultMode);
   }, [defaultMode]);
 
   const resolvedMode: 'light' | 'dark' = (() => {
@@ -114,8 +114,8 @@ function ThemeProvider({
     setColourSchemeState(newScheme);
   }, []);
 
-  const setMode = useCallback((newMode: ThemeMode) => {
-    setModeState(newMode);
+  const setThemeMode = useCallback((newMode: ThemeMode) => {
+    setMode(newMode);
   }, []);
 
   const contextValue = useMemo(
@@ -123,10 +123,10 @@ function ThemeProvider({
       colourScheme: colourSchemeState,
       mode,
       setColourScheme,
-      setMode,
+      setMode: setThemeMode,
       resolvedMode,
     }),
-    [colourSchemeState, mode, setColourScheme, setMode, resolvedMode]
+    [colourSchemeState, mode, setColourScheme, setThemeMode, resolvedMode]
   );
 
   return (

@@ -1,5 +1,5 @@
 import { useState, useMemo, type CSSProperties } from 'react';
-import { Popover as HeadlessPopover, Portal } from '@headlessui/react';
+import { Popover, PopoverButton, PopoverPanel, Portal } from '@headlessui/react';
 import { FilterIcon, SearchIcon } from '../../icons/icons';
 import { cn } from '../../utils/tailwind';
 import { Input } from '../../input';
@@ -78,8 +78,8 @@ function FilterDropdown({
 
   return (
     <div className="relative inline-block">
-      <HeadlessPopover>
-        <HeadlessPopover.Button
+      <Popover>
+        <PopoverButton
           aria-label={`Filter ${columnId}`}
           className={cn(
             'inline-flex items-center justify-center rounded p-1',
@@ -92,10 +92,10 @@ function FilterDropdown({
             className={cn('h-3 w-3', !currentIconColor && 'text-foreground')}
             style={currentIconColor ? { color: currentIconColor } : undefined}
           />
-        </HeadlessPopover.Button>
+        </PopoverButton>
 
         <Portal>
-          <HeadlessPopover.Panel
+          <PopoverPanel
             anchor={{ to: 'bottom end', gap: 8 }}
             className="z-50 w-56 max-h-80 flex flex-col rounded-md bg-background shadow-lg ring-1 ring-border focus:outline-none"
             onClick={(e: React.MouseEvent) => e.stopPropagation()}
@@ -174,9 +174,9 @@ function FilterDropdown({
               })}
             </div>
           </div>
-        </HeadlessPopover.Panel>
+        </PopoverPanel>
         </Portal>
-      </HeadlessPopover>
+      </Popover>
     </div>
   );
 }

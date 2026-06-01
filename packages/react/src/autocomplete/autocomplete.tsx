@@ -172,7 +172,7 @@ function Root({
         value={isValueControlled ? (valueProp ?? null) : internalValue}
         defaultValue={undefined}
         onValueChange={(next) => {
-          selectValue((next as AutocompleteOption | null) ?? null);
+          selectValue(next ?? null);
         }}
         inputValue={inputValue}
         onInputValueChange={(next) => {
@@ -193,7 +193,7 @@ function Root({
   );
 }
 
-function Label({ className, ...props }: React.LabelHTMLAttributes<HTMLLabelElement>) {
+function Label({ className, ...props }: Readonly<React.LabelHTMLAttributes<HTMLLabelElement>>) {
   const { inputId } = useAutocompleteCtx();
   return <label htmlFor={inputId} {...props} className={clsx(captionStyles.label, className)} />;
 }
@@ -204,10 +204,12 @@ function Control({
   leadingVisual,
   trailingVisual,
   ...props
-}: React.HTMLAttributes<HTMLDivElement> & {
-  leadingVisual?: React.ReactNode;
-  trailingVisual?: React.ReactNode;
-}) {
+}: Readonly<
+  React.HTMLAttributes<HTMLDivElement> & {
+    leadingVisual?: React.ReactNode;
+    trailingVisual?: React.ReactNode;
+  }
+>) {
   const ctx = useAutocompleteCtx();
   const childItems = React.Children.toArray(children);
   const resolvedLeadingVisual = resolveFieldControlSlot(leadingVisual, childItems, LeadingVisual);
@@ -255,7 +257,7 @@ function Input({
   autoComplete,
   hasLeadingVisual = false,
   ...props
-}: InputProps) {
+}: Readonly<InputProps>) {
   const ctx = useAutocompleteCtx();
 
   return (
@@ -286,7 +288,7 @@ function ClearButton({
   className,
   'aria-label': ariaLabel,
   ...props
-}: React.ComponentProps<typeof BaseCombobox.Clear>) {
+}: Readonly<React.ComponentProps<typeof BaseCombobox.Clear>>) {
   const ctx = useAutocompleteCtx();
   if (!ctx.clearable) return null;
 
@@ -305,9 +307,11 @@ function Options({
   className,
   children,
   ...props
-}: Omit<React.ComponentProps<typeof BaseCombobox.List>, 'children'> & {
-  children?: React.ReactNode;
-}) {
+}: Readonly<
+  Omit<React.ComponentProps<typeof BaseCombobox.List>, 'children'> & {
+    children?: React.ReactNode;
+  }
+>) {
   const ctx = useAutocompleteCtx();
   const queryLength = ctx.inputValue.trim().length;
 
@@ -338,7 +342,7 @@ function Options({
   );
 }
 
-function Loading({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) {
+function Loading({ className, ...props }: Readonly<React.HTMLAttributes<HTMLDivElement>>) {
   return (
     <div {...props} className={clsx(menuStyles.empty, className)}>
       Loading…
@@ -346,7 +350,7 @@ function Loading({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) 
   );
 }
 
-function Empty({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) {
+function Empty({ className, ...props }: Readonly<React.HTMLAttributes<HTMLDivElement>>) {
   const ctx = useAutocompleteCtx();
   const queryLength = ctx.inputValue.trim().length;
 
@@ -364,10 +368,12 @@ function Option({
   className,
   children,
   ...props
-}: Omit<React.ComponentProps<typeof BaseCombobox.Item>, 'value' | 'children'> & {
-  option: AutocompleteOption;
-  children?: React.ReactNode;
-}) {
+}: Readonly<
+  Omit<React.ComponentProps<typeof BaseCombobox.Item>, 'value' | 'children'> & {
+    option: AutocompleteOption;
+    children?: React.ReactNode;
+  }
+>) {
   const ctx = useAutocompleteCtx();
 
   return (
@@ -399,11 +405,11 @@ function Option({
   );
 }
 
-function Hint({ className, ...props }: React.HTMLAttributes<HTMLParagraphElement>) {
+function Hint({ className, ...props }: Readonly<React.HTMLAttributes<HTMLParagraphElement>>) {
   return <p {...props} className={clsx(captionStyles.hint, className)} />;
 }
 
-function AutocompleteError({ className, ...props }: React.HTMLAttributes<HTMLParagraphElement>) {
+function AutocompleteError({ className, ...props }: Readonly<React.HTMLAttributes<HTMLParagraphElement>>) {
   return <p {...props} className={clsx(captionStyles.error, className)} />;
 }
 

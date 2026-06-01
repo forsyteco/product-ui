@@ -15,6 +15,21 @@ describe('Avatar', () => {
     });
   });
 
+  describe('when using default fallback', () => {
+    it('should render custom fallback children', () => {
+      // Arrange
+      // Act
+      render(
+        <Avatar>
+          <AvatarFallback>AB</AvatarFallback>
+        </Avatar>
+      );
+
+      // Assert
+      expect(screen.getByText('AB')).toBeInTheDocument();
+    });
+  });
+
   describe('when using initials fallback', () => {
     it('should render initials from the name', () => {
       // Arrange

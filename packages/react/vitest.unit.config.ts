@@ -36,6 +36,8 @@ export default defineConfig({
         '**/*.fixture.ts',
         '**/*.story-helpers.tsx',
         '**/address-form-example*',
+        '**/*.module.css',
+        '**/index.ts',
       ],
     },
   },

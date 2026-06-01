@@ -86,4 +86,73 @@ describe('FormField', () => {
       expect(error).not.toBeInTheDocument();
     });
   });
+
+  describe('when label row and actions are rendered', () => {
+    it('should render the label row structure', () => {
+      // Arrange
+      render(
+        <FormField>
+          <FormField.LabelRow>
+            <FormField.Label>Password</FormField.Label>
+            <FormField.LabelActions>
+              <button type="button">Reset</button>
+            </FormField.LabelActions>
+          </FormField.LabelRow>
+          <FormField.Control>
+            <Input />
+          </FormField.Control>
+        </FormField>
+      );
+
+      // Act
+      const resetButton = screen.getByRole('button', { name: 'Reset' });
+
+      // Assert
+      expect(resetButton).toBeInTheDocument();
+      expect(screen.getByText('Password')).toBeInTheDocument();
+    });
+  });
+
+  describe('when control describedBy is set to description only', () => {
+    it('should wire aria-describedby to the description id', () => {
+      // Arrange
+      render(
+        <FormField>
+          <FormField.Label>Email</FormField.Label>
+          <FormField.Description>Helpful text</FormField.Description>
+          <FormField.Control describedBy="description">
+            <Input />
+          </FormField.Control>
+        </FormField>
+      );
+
+      // Act
+      const input = screen.getByRole('textbox');
+      const description = screen.getByText('Helpful text');
+
+      // Assert
+      expect(input.getAttribute('aria-describedby')).toBe(description.id);
+    });
+  });
+
+  describe('when control describedBy is set to none', () => {
+    it('should omit aria-describedby', () => {
+      // Arrange
+      render(
+        <FormField>
+          <FormField.Label>Email</FormField.Label>
+          <FormField.Description>Helpful text</FormField.Description>
+          <FormField.Control describedBy="none">
+            <Input />
+          </FormField.Control>
+        </FormField>
+      );
+
+      // Act
+      const input = screen.getByRole('textbox');
+
+      // Assert
+      expect(input).not.toHaveAttribute('aria-describedby');
+    });
+  });
 });

@@ -1,7 +1,9 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 
 import {
   formatDateInput,
+  normalizeSelectedDate,
+  parsePastedDateInput,
   parseStrictDateInput,
   resolveDateInput,
 } from './date-input';
@@ -28,6 +30,19 @@ describe('formatDateInput', () => {
 
       // Assert
       expect(result).toBe('15/01/2024');
+    });
+  });
+
+  describe('when the value cannot be formatted', () => {
+    it('should return an empty string', () => {
+      // Arrange
+      const invalid = new Date(Number.NaN);
+
+      // Act
+      const result = formatDateInput(invalid, 'DD/MM/YYYY');
+
+      // Assert
+      expect(result).toBe('');
     });
   });
 });
@@ -146,6 +161,173 @@ describe('resolveDateInput', () => {
 
       // Assert
       expect(result).toEqual({ valid: false, error: 'Use format DD/MM/YYYY' });
+    });
+  });
+
+  describe('when using MM/DD/YYYY format', () => {
+    it('should parse month-first dates', () => {
+      // Arrange
+      // Act
+      const result = resolveDateInput('04/03/2026', 'MM/DD/YYYY');
+
+      // Assert
+      expect(result).toEqual({ valid: true, date: new Date(2026, 3, 3) });
+    });
+  });
+
+  describe('when using YYYY-MM-DD format', () => {
+    it('should parse ISO-style dates', () => {
+      // Arrange
+      // Act
+      const result = resolveDateInput('2026-04-03', 'YYYY-MM-DD');
+
+      // Assert
+      expect(result).toEqual({ valid: true, date: new Date(2026, 3, 3) });
+    });
+  });
+
+  describe('when the year uses two digits from 1950 onward in the 1900s', () => {
+    it('should normalize to the 1900s', () => {
+      // Arrange
+      // Act
+      const result = resolveDateInput('15/01/51', 'DD/MM/YYYY');
+
+      // Assert
+      expect(result).toEqual({ valid: true, date: new Date(1951, 0, 15) });
+    });
+  });
+
+  describe('when the year uses two digits from 1950 onward', () => {
+    it('should normalize to the 2000s', () => {
+      // Arrange
+      // Act
+      const result = resolveDateInput('15/01/26', 'DD/MM/YYYY');
+
+      // Assert
+      expect(result).toEqual({ valid: true, date: new Date(2026, 0, 15) });
+    });
+  });
+
+  describe('when the year is out of range', () => {
+    it('should return a year error message', () => {
+      // Arrange
+      // Act
+      const result = resolveDateInput('15/01/999', 'DD/MM/YYYY');
+
+      // Assert
+      expect(result).toEqual({ valid: false, error: 'Enter a valid year' });
+    });
+  });
+
+  describe('when the day is zero', () => {
+    it('should return a day error message', () => {
+      // Arrange
+      // Act
+      const result = resolveDateInput('0/04/2026', 'DD/MM/YYYY');
+
+      // Assert
+      expect(result).toEqual({ valid: false, error: 'Enter a valid day' });
+    });
+  });
+
+  describe('when compact input parses six digits', () => {
+    it('should build a full date', () => {
+      // Arrange
+      // Act
+      const result = resolveDateInput('150126', 'DD/MM/YYYY', { allowCompactInput: true });
+
+      // Assert
+      expect(result).toEqual({ valid: true, date: new Date(2026, 0, 15) });
+    });
+  });
+
+  describe('when compact input parses eight digits', () => {
+    it('should build a full date', () => {
+      // Arrange
+      // Act
+      const result = resolveDateInput('15012026', 'DD/MM/YYYY', { allowCompactInput: true });
+
+      // Assert
+      expect(result).toEqual({ valid: true, date: new Date(2026, 0, 15) });
+    });
+  });
+
+  describe('when compact input parses four digits', () => {
+    it('should use the current year', () => {
+      // Arrange
+      const currentYear = new Date().getFullYear();
+
+      // Act
+      const result = resolveDateInput('1501', 'DD/MM/YYYY', { allowCompactInput: true });
+
+      // Assert
+      expect(result).toEqual({ valid: true, date: new Date(currentYear, 0, 15) });
+    });
+  });
+
+  describe('when a custom validateDate rejects the parsed date', () => {
+    it('should return the validation error', () => {
+      // Arrange
+      const validateDate = vi.fn(() => 'Date is blocked');
+
+      // Act
+      const result = resolveDateInput('15/01/2024', 'DD/MM/YYYY', { validateDate });
+
+      // Assert
+      expect(validateDate).toHaveBeenCalled();
+      expect(result).toEqual({ valid: false, error: 'Date is blocked' });
+    });
+  });
+});
+
+describe('parsePastedDateInput', () => {
+  describe('when the pasted text matches the current format', () => {
+    it('should return the normalized value', () => {
+      // Arrange
+      // Act
+      const result = parsePastedDateInput('15/01/2024', 'DD/MM/YYYY');
+
+      // Assert
+      expect(result).toBe('15/01/2024');
+    });
+  });
+
+  describe('when the pasted text uses another supported format', () => {
+    it('should convert to the current format', () => {
+      // Arrange
+      // Act
+      const result = parsePastedDateInput('2024-01-15', 'DD/MM/YYYY');
+
+      // Assert
+      expect(result).toBe('15/01/2024');
+    });
+  });
+
+  describe('when the pasted text is empty', () => {
+    it('should return null', () => {
+      // Arrange
+      // Act
+      const result = parsePastedDateInput('   ', 'DD/MM/YYYY');
+
+      // Assert
+      expect(result).toBeNull();
+    });
+  });
+});
+
+describe('normalizeSelectedDate', () => {
+  describe('when a date is provided', () => {
+    it('should strip the time component', () => {
+      // Arrange
+      const value = new Date(2024, 0, 15, 14, 30, 0);
+
+      // Act
+      const result = normalizeSelectedDate(value);
+
+      // Assert
+      expect(result.getHours()).toBe(0);
+      expect(result.getMinutes()).toBe(0);
+      expect(result.getDate()).toBe(15);
     });
   });
 });

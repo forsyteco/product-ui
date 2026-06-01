@@ -126,6 +126,78 @@ function createCalendarSelectHandler(
   };
 }
 
+function createInputKeyDownHandler(
+  commitInputValue: (value: string) => void,
+  setOpen: React.Dispatch<React.SetStateAction<boolean>>
+) {
+  return (event: React.KeyboardEvent<HTMLInputElement>) => {
+    if (event.key === 'Enter') {
+      commitInputValue(event.currentTarget.value);
+      return;
+    }
+
+    if (isOpenCalendarKey(event)) {
+      event.preventDefault();
+      setOpen(true);
+    }
+  };
+}
+
+function createInputBlurHandler(
+  readOnly: boolean,
+  commitInputValue: (value: string) => void,
+  onBlur?: React.FocusEventHandler<HTMLInputElement>
+) {
+  return (event: React.FocusEvent<HTMLInputElement>) => {
+    if (!readOnly) {
+      commitInputValue(event.target.value);
+    }
+    onBlur?.(event);
+  };
+}
+
+function buildClearTrailingAction(
+  canClear: boolean,
+  clearValue: () => void
+): TextInputProps['trailingAction'] {
+  if (!canClear) {
+    return undefined;
+  }
+
+  return {
+    icon: ClearIcon,
+    'aria-label': 'Clear date',
+    onClick: (event: React.MouseEvent<HTMLButtonElement>) => {
+      event.preventDefault();
+      clearValue();
+    },
+  };
+}
+
+type DatePickerFieldMessagesProps = Readonly<{
+  hint?: React.ReactNode;
+  hintId: string;
+  displayedError?: React.ReactNode;
+  errorId: string;
+}>;
+
+function DatePickerFieldMessages({ hint, hintId, displayedError, errorId }: DatePickerFieldMessagesProps) {
+  return (
+    <>
+      {hint ? (
+        <p id={hintId} className={captionStyles.hint}>
+          {hint}
+        </p>
+      ) : null}
+      {displayedError ? (
+        <p id={errorId} role="alert" className={captionStyles.error}>
+          {displayedError}
+        </p>
+      ) : null}
+    </>
+  );
+}
+
 function DatePicker(props: Readonly<DatePickerProps>) {
   const {
     value: valueProp,
@@ -251,17 +323,20 @@ function DatePicker(props: Readonly<DatePickerProps>) {
     [calendarProps, disabledMatchers, maxDate, minDate]
   );
 
-  const handleInputKeyDown = (event: React.KeyboardEvent<HTMLInputElement>) => {
-    if (event.key === 'Enter') {
-      commitInputValue(event.currentTarget.value);
-      return;
-    }
+  const handleInputKeyDown = React.useMemo(
+    () => createInputKeyDownHandler(commitInputValue, setOpen),
+    [commitInputValue, setOpen]
+  );
 
-    if (isOpenCalendarKey(event)) {
-      event.preventDefault();
-      setOpen(true);
-    }
-  };
+  const handleInputBlur = React.useMemo(
+    () => createInputBlurHandler(readOnly, commitInputValue, onBlur),
+    [commitInputValue, onBlur, readOnly]
+  );
+
+  const trailingAction = React.useMemo(
+    () => buildClearTrailingAction(canClear, clearValue),
+    [canClear, clearValue]
+  );
 
   return (
     <div
@@ -282,12 +357,7 @@ function DatePicker(props: Readonly<DatePickerProps>) {
             value={inputValue}
             onChange={readOnly ? undefined : handleInputChange}
             onPaste={readOnly ? undefined : handlePaste}
-            onBlur={(event) => {
-              if (!readOnly) {
-                commitInputValue(event.target.value);
-              }
-              onBlur?.(event);
-            }}
+            onBlur={handleInputBlur}
             onKeyDown={handleInputKeyDown}
             onClick={readOnly && !disabled ? () => setOpen(true) : undefined}
             placeholder={placeholder ?? inputFormat}
@@ -302,18 +372,7 @@ function DatePicker(props: Readonly<DatePickerProps>) {
             inputClassName={inputClassName}
             autoComplete="off"
             inputMode="numeric"
-            trailingAction={
-              canClear
-                ? {
-                    icon: ClearIcon,
-                    'aria-label': 'Clear date',
-                    onClick: (event: React.MouseEvent<HTMLButtonElement>) => {
-                      event.preventDefault();
-                      clearValue();
-                    },
-                  }
-                : undefined
-            }
+            trailingAction={trailingAction}
           />
 
           <div className={styles['trigger-wrap']}>
@@ -363,16 +422,12 @@ function DatePicker(props: Readonly<DatePickerProps>) {
         </BasePopover.Portal>
       </BasePopover.Root>
 
-      {hint ? (
-        <p id={hintId} className={captionStyles.hint}>
-          {hint}
-        </p>
-      ) : null}
-      {displayedError ? (
-        <p id={errorId} role="alert" className={captionStyles.error}>
-          {displayedError}
-        </p>
-      ) : null}
+      <DatePickerFieldMessages
+        hint={hint}
+        hintId={hintId}
+        displayedError={displayedError}
+        errorId={errorId}
+      />
     </div>
   );
 }

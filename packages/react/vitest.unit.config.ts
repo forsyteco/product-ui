@@ -28,6 +28,15 @@ export default defineConfig({
       provider: 'v8',
       reporter: ['text', 'lcov'],
       reportsDirectory: './coverage',
+      exclude: [
+        '**/*.stories.tsx',
+        '**/*.test.ts',
+        '**/*.test.tsx',
+        '**/stories/**',
+        '**/*.fixture.ts',
+        '**/*.story-helpers.tsx',
+        '**/address-form-example*',
+      ],
     },
   },
 });

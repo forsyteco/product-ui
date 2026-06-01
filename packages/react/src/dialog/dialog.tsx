@@ -1,5 +1,10 @@
 import { type ReactNode } from 'react';
-import { Dialog as HeadlessDialog } from '@headlessui/react';
+import {
+  Description,
+  Dialog as HeadlessDialog,
+  DialogPanel as HeadlessDialogPanel,
+  DialogTitle as HeadlessDialogTitle,
+} from '@headlessui/react';
 import { cn } from '../utils/tailwind';
 
 export type DialogProps = Readonly<{
@@ -39,32 +44,31 @@ function Dialog({ open, onClose, children, className }: DialogProps) {
 
 export function DialogPanel({ children, className }: DialogPanelProps) {
   return (
-    <HeadlessDialog.Panel
+    <HeadlessDialogPanel
       className={cn(
         'w-full max-w-md rounded-lg bg-white p-6 shadow-xl',
         className
       )}
     >
       {children}
-    </HeadlessDialog.Panel>
+    </HeadlessDialogPanel>
   );
 }
 
 export function DialogTitle({ children, className }: DialogTitleProps) {
   return (
-    <HeadlessDialog.Title className={cn('text-lg font-medium text-gray-900', className)}>
+    <HeadlessDialogTitle className={cn('text-lg font-medium text-gray-900', className)}>
       {children}
-    </HeadlessDialog.Title>
+    </HeadlessDialogTitle>
   );
 }
 
 export function DialogDescription({ children, className }: DialogDescriptionProps) {
   return (
-    <HeadlessDialog.Description className={cn('mt-2 text-base text-gray-600', className)}>
+    <Description className={cn('mt-2 text-base text-gray-600', className)}>
       {children}
-    </HeadlessDialog.Description>
+    </Description>
   );
 }
 
 export { Dialog };
-

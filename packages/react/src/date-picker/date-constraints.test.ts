@@ -19,6 +19,34 @@ describe('buildDisabledMatchers', () => {
       expect(isDateDisabled(new Date(2025, 0, 1), matchers)).toBe(true);
     });
   });
+
+  describe('when disabled date matchers are provided', () => {
+    it('should include the custom disabled matchers', () => {
+      // Arrange
+      const disabledDate = new Date(2024, 5, 10);
+
+      // Act
+      const matchers = buildDisabledMatchers({ disabledDates: disabledDate });
+
+      // Assert
+      expect(matchers).toHaveLength(1);
+      expect(isDateDisabled(disabledDate, matchers)).toBe(true);
+      expect(isDateDisabled(new Date(2024, 5, 11), matchers)).toBe(false);
+    });
+  });
+});
+
+describe('isDateDisabled', () => {
+  describe('when no matchers are configured', () => {
+    it('should return false', () => {
+      // Arrange
+      // Act
+      const result = isDateDisabled(new Date(2024, 0, 15), []);
+
+      // Assert
+      expect(result).toBe(false);
+    });
+  });
 });
 
 describe('getDisabledDateError', () => {
@@ -45,6 +73,19 @@ describe('getDisabledDateError', () => {
 
       // Assert
       expect(result).toBe('Date must be on or before 31/12/2024');
+    });
+  });
+
+  describe('when the date matches a disabled matcher', () => {
+    it('should return an unavailable message', () => {
+      // Arrange
+      const disabledDate = new Date(2024, 5, 10);
+
+      // Act
+      const result = getDisabledDateError(disabledDate, { disabledDates: disabledDate }, 'DD/MM/YYYY');
+
+      // Assert
+      expect(result).toBe('Date is not available');
     });
   });
 });

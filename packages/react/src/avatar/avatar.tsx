@@ -12,7 +12,7 @@ const BORING_AVATAR_COLORS = [
 
 export type AvatarProps = React.ComponentProps<typeof AvatarPrimitive.Root>;
 
-function Avatar({ className, ...props }: AvatarProps) {
+function Avatar({ className, ...props }: Readonly<AvatarProps>) {
   return (
     <AvatarPrimitive.Root
       data-slot="avatar"
@@ -24,7 +24,7 @@ function Avatar({ className, ...props }: AvatarProps) {
 
 export type AvatarImageProps = React.ComponentPropsWithoutRef<'img'>;
 
-function AvatarImage({ className, alt = '', ...props }: AvatarImageProps) {
+function AvatarImage({ className, alt = '', ...props }: Readonly<AvatarImageProps>) {
   // Render a real <img> so tests and consumers can rely on DOM semantics,
   // while still letting Radix control loading/fallback behavior.
   return (
@@ -73,7 +73,7 @@ function getInitials(name: string) {
     .join('');
 }
 
-function AvatarFallback(props: AvatarFallbackProps) {
+function AvatarFallback(props: Readonly<AvatarFallbackProps>) {
   switch (props.variant) {
     case undefined:
     case 'default': {

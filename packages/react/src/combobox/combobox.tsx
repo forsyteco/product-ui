@@ -154,7 +154,7 @@ function Root(props: Readonly<ComboboxRootProps>) {
         value={isValueControlled ? (valueProp ?? null) : internalValue}
         defaultValue={undefined}
         onValueChange={(next) => {
-          selectValue((next as ComboboxOption | null) ?? null);
+          selectValue(next ?? null);
         }}
         inputValue={inputValue}
         onInputValueChange={(next) => {
@@ -179,7 +179,7 @@ function Label({
   className,
   htmlFor,
   ...props
-}: React.LabelHTMLAttributes<HTMLLabelElement>) {
+}: Readonly<React.LabelHTMLAttributes<HTMLLabelElement>>) {
   const { inputId } = useComboboxCtx();
   return (
     <label htmlFor={htmlFor ?? inputId} {...props} className={clsx(captionStyles.label, className)} />
@@ -192,12 +192,14 @@ function Control({
   leadingVisual,
   trailingVisual,
   ...props
-}: React.HTMLAttributes<HTMLDivElement> & {
-  /** Decorative or non-interactive leading content (e.g. icon, flag). */
-  leadingVisual?: React.ReactNode;
-  /** Decorative or non-interactive trailing content (e.g. spinner). */
-  trailingVisual?: React.ReactNode;
-}) {
+}: Readonly<
+  React.HTMLAttributes<HTMLDivElement> & {
+    /** Decorative or non-interactive leading content (e.g. icon, flag). */
+    leadingVisual?: React.ReactNode;
+    /** Decorative or non-interactive trailing content (e.g. spinner). */
+    trailingVisual?: React.ReactNode;
+  }
+>) {
   const ctx = useComboboxCtx();
   const childItems = React.Children.toArray(children);
   const resolvedLeadingVisual = resolveFieldControlSlot(leadingVisual, childItems, LeadingVisual);
@@ -264,7 +266,7 @@ function Input({
   autoComplete,
   hasLeadingVisual = false,
   ...props
-}: InputProps) {
+}: Readonly<InputProps>) {
   const ctx = useComboboxCtx();
 
   return (
@@ -287,7 +289,7 @@ function ClearButton({
   className,
   'aria-label': ariaLabel,
   ...props
-}: React.ComponentProps<typeof BaseCombobox.Clear>) {
+}: Readonly<React.ComponentProps<typeof BaseCombobox.Clear>>) {
   const ctx = useComboboxCtx();
 
   if (!ctx.clearable) return null;
@@ -307,7 +309,7 @@ function ToggleButton({
   className,
   children,
   ...props
-}: React.ComponentProps<typeof BaseCombobox.Trigger>) {
+}: Readonly<React.ComponentProps<typeof BaseCombobox.Trigger>>) {
   return (
     <BaseCombobox.Trigger
       {...props}
@@ -323,10 +325,12 @@ function Options({
   className,
   children,
   ...props
-}: Omit<React.ComponentProps<typeof BaseCombobox.List>, 'children'> & {
-  /** If omitted, renders filtered options */
-  children?: React.ReactNode;
-}) {
+}: Readonly<
+  Omit<React.ComponentProps<typeof BaseCombobox.List>, 'children'> & {
+    /** If omitted, renders filtered options */
+    children?: React.ReactNode;
+  }
+>) {
   const ctx = useComboboxCtx();
   if (ctx.disabled) return null;
 
@@ -353,7 +357,7 @@ function Options({
   );
 }
 
-function Empty({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) {
+function Empty({ className, ...props }: Readonly<React.HTMLAttributes<HTMLDivElement>>) {
   return (
     <BaseCombobox.Empty {...props} className={clsx(menuStyles.empty, className)}>
       Nothing found.
@@ -366,10 +370,12 @@ function Option({
   className,
   children,
   ...props
-}: Omit<React.ComponentProps<typeof BaseCombobox.Item>, 'value' | 'children'> & {
-  option: ComboboxOption;
-  children?: React.ReactNode;
-}) {
+}: Readonly<
+  Omit<React.ComponentProps<typeof BaseCombobox.Item>, 'value' | 'children'> & {
+    option: ComboboxOption;
+    children?: React.ReactNode;
+  }
+>) {
   const ctx = useComboboxCtx();
 
   return (
@@ -404,14 +410,14 @@ function Option({
 function Hint({
   className,
   ...props
-}: React.HTMLAttributes<HTMLParagraphElement>) {
+}: Readonly<React.HTMLAttributes<HTMLParagraphElement>>) {
   return <p {...props} className={clsx(captionStyles.hint, className)} />;
 }
 
 function ComboboxError({
   className,
   ...props
-}: React.HTMLAttributes<HTMLParagraphElement>) {
+}: Readonly<React.HTMLAttributes<HTMLParagraphElement>>) {
   return <p {...props} className={clsx(captionStyles.error, className)} />;
 }
 

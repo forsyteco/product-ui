@@ -71,8 +71,11 @@ function isOpenCalendarKey(event: React.KeyboardEvent<HTMLInputElement>) {
 }
 
 function createSubmitCaptureHandler(popoverRef: React.RefObject<HTMLDivElement | null>) {
-  return (event: React.FormEvent<HTMLDivElement>) => {
-    const nativeEvent = event.nativeEvent as SubmitEvent;
+  return (event: React.SyntheticEvent<HTMLDivElement>) => {
+    const nativeEvent = event.nativeEvent;
+    if (!(nativeEvent instanceof SubmitEvent)) {
+      return;
+    }
     const submitter = nativeEvent.submitter;
     const activeElement = document.activeElement;
 
@@ -399,7 +402,7 @@ function DatePicker(props: Readonly<DatePickerProps>) {
           <BasePopover.Positioner side="bottom" align="end" sideOffset={8} className={styles.positioner}>
             <BasePopover.Popup
               ref={popoverRef}
-              initialFocus={false}
+              autoFocus={false}
               aria-label="Choose date"
               data-slot="popover-content"
               data-calendar-submit-ignore="true"
@@ -413,7 +416,7 @@ function DatePicker(props: Readonly<DatePickerProps>) {
                 selected={selected}
                 onSelect={handleCalendarSelect}
                 defaultMonth={selected ?? defaultValue ?? new Date()}
-                initialFocus
+                autoFocus
                 {...mergedCalendarProps}
                 required={required}
               />

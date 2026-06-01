@@ -1,5 +1,5 @@
 import { type ReactNode } from 'react';
-import { Popover as HeadlessPopover } from '@headlessui/react';
+import { Popover, PopoverButton, PopoverPanel } from '@headlessui/react';
 import { Button, type ButtonProps } from '../button';
 import { cn } from '../utils/tailwind';
 
@@ -15,19 +15,19 @@ export type PopoverContentProps = Readonly<{
   className?: string;
 }>;
 
-function Popover({ children, className }: PopoverProps) {
+function PopoverRoot({ children, className }: PopoverProps) {
   return (
     <div className={cn('relative', className)}>
-      <HeadlessPopover>
+      <Popover>
         {children}
-      </HeadlessPopover>
+      </Popover>
     </div>
   );
 }
 
 export function PopoverTrigger({ children, className, variant = 'outline', size, ...props }: PopoverTriggerProps) {
   return (
-    <HeadlessPopover.Button
+    <PopoverButton
       as={Button}
       variant={variant}
       size={size}
@@ -35,22 +35,21 @@ export function PopoverTrigger({ children, className, variant = 'outline', size,
       {...props}
     >
       {children}
-    </HeadlessPopover.Button>
+    </PopoverButton>
   );
 }
 
 export function PopoverContent({ children, className }: PopoverContentProps) {
   return (
-    <HeadlessPopover.Panel
+    <PopoverPanel
       className={cn(
         'absolute z-10 mt-2 w-72 rounded-md bg-background shadow-lg ring-1 ring-border focus:outline-none',
         className
       )}
     >
       <div className="p-4">{children}</div>
-    </HeadlessPopover.Panel>
+    </PopoverPanel>
   );
 }
 
-export { Popover };
-
+export { PopoverRoot as Popover };

@@ -283,7 +283,7 @@ export function PageLayoutContent<E extends React.ElementType = 'main'>(
 ) {
   const { as, ariaLabel, ariaLabelledby, width, padding, className, ...rest } = props
   const ctx = usePageLayoutContext()
-  const Component = (as ?? 'main') as React.ElementType
+  const Component = as ?? 'main'
 
   const cw = width ?? ctx.containerWidth
   const p = padding ?? 'none'

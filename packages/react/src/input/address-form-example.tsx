@@ -23,7 +23,7 @@ function highlightQuery(text: string, query: string) {
     return text;
   }
 
-  const safeQuery = trimmed.replace(new RegExp(String.raw`[.*+?^$\{}()|[\]\\]`, 'g'), '\\$&');
+  const safeQuery = trimmed.replace(/[.*+?^${}()|[\]\\]/g, String.raw`\$&`);
   const parts = text.split(new RegExp(`(${safeQuery})`, 'gi'));
 
   return parts.map((part, index) =>

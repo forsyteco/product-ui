@@ -18,7 +18,7 @@ import { normalizeButtonVariant } from '../button/button-variants';
 import styles from './calendar.module.css';
 
 type CalendarChevronProps = React.ComponentProps<typeof ChevronLeftIcon> & {
-  orientation?: 'left' | 'right';
+  orientation?: 'left' | 'right' | 'up' | 'down';
 };
 
 function CalendarChevron({ className, orientation, ...props }: CalendarChevronProps) {

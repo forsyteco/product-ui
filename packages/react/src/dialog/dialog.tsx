@@ -1,7 +1,7 @@
 import { type ReactNode } from 'react';
 import {
+  Description,
   Dialog as HeadlessDialog,
-  DialogDescription as HeadlessDialogDescription,
   DialogPanel as HeadlessDialogPanel,
   DialogTitle as HeadlessDialogTitle,
 } from '@headlessui/react';
@@ -65,9 +65,9 @@ export function DialogTitle({ children, className }: DialogTitleProps) {
 
 export function DialogDescription({ children, className }: DialogDescriptionProps) {
   return (
-    <HeadlessDialogDescription className={cn('mt-2 text-base text-gray-600', className)}>
+    <Description className={cn('mt-2 text-base text-gray-600', className)}>
       {children}
-    </HeadlessDialogDescription>
+    </Description>
   );
 }
 

@@ -8,7 +8,7 @@ export type PopoverProps = Readonly<{
   className?: string;
 }>;
 
-export type PopoverTriggerProps = Omit<ButtonProps, 'as'>;
+export type PopoverTriggerProps = Readonly<Omit<ButtonProps, 'as'>>;
 
 export type PopoverContentProps = Readonly<{
   children: ReactNode;
@@ -25,7 +25,13 @@ function PopoverRoot({ children, className }: PopoverProps) {
   );
 }
 
-export function PopoverTrigger({ children, className, variant = 'outline', size, ...props }: PopoverTriggerProps) {
+export function PopoverTrigger({
+  children,
+  className,
+  variant = 'outline',
+  size,
+  ...props
+}: PopoverTriggerProps) {
   return (
     <PopoverButton
       as={Button}

@@ -38,6 +38,10 @@ jobs:
 
   sonarcloud:
     name: SonarCloud
+    permissions:
+      contents: read
+      pull-requests: read
+    secrets: inherit
     uses: ./.github/workflows/sonarcloud.yml
 
   deploy-storybook:

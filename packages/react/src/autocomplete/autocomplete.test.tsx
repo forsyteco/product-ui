@@ -169,4 +169,18 @@ describe('Autocomplete', () => {
       expect(screen.getByText('Loading…')).toBeInTheDocument();
     });
   });
+
+  describe('when Autocomplete.Empty is rendered manually', () => {
+    it('should show the threshold message before enough characters are typed', () => {
+      // Arrange
+      render(
+        <Autocomplete.Root options={options} minQueryLength={2} defaultQuery="O">
+          <Autocomplete.Empty />
+        </Autocomplete.Root>
+      );
+
+      // Assert
+      expect(screen.getByText('Type 2+ characters…')).toBeInTheDocument();
+    });
+  });
 });

@@ -36,13 +36,38 @@ describe('findCountryOption', () => {
     });
   });
 
-  describe('when the input does not match any option', () => {
-    it('should return null', () => {
+  describe('when the input matches via resolved country code from a label', () => {
+    it('should return the option when the label maps to a known code', () => {
       // Arrange
-      const input = 'Atlantis';
+      const input = 'United Kingdom';
 
       // Act
       const result = findCountryOption(input, options);
+
+      // Assert
+      expect(result).toEqual(options[0]);
+    });
+  });
+
+  describe('when the input matches an explicit isoCode', () => {
+    it('should return the option with the matching isoCode', () => {
+      // Arrange
+      const extendedOptions = [{ id: 'de', label: 'Deutschland', isoCode: 'de' }];
+      const input = 'de';
+
+      // Act
+      const result = findCountryOption(input, extendedOptions);
+
+      // Assert
+      expect(result).toEqual(extendedOptions[0]);
+    });
+  });
+
+  describe('when the input is empty', () => {
+    it('should return null', () => {
+      // Arrange
+      // Act
+      const result = findCountryOption('   ', options);
 
       // Assert
       expect(result).toBeNull();

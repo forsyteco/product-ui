@@ -137,6 +137,9 @@ export type { SkeletonProps } from './skeleton'
 export { RelativeTime } from './relative-time'
 export type { RelativeTimeProps } from './relative-time'
 
+export { PlainDate } from './plain-date'
+export type { PlainDateProps } from './plain-date'
+
 export { VisuallyHidden } from './visually-hidden'
 export type { VisuallyHiddenProps } from './visually-hidden'
 

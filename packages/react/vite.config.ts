@@ -33,6 +33,7 @@ const componentEntries = [
   'label',
   'listbox',
   'page-layout',
+  'plain-date',
   'popover',
   'relative-time',
   'select',

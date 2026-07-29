@@ -206,6 +206,16 @@
         "default": "./dist/page-layout/index.cjs"
       }
     },
+    "./plain-date": {
+      "import": {
+        "types": "./dist/plain-date/index.d.ts",
+        "default": "./dist/plain-date/index.mjs"
+      },
+      "require": {
+        "types": "./dist/plain-date/index.d.ts",
+        "default": "./dist/plain-date/index.cjs"
+      }
+    },
     "./relative-time": {
       "import": {
         "types": "./dist/relative-time/index.d.ts",

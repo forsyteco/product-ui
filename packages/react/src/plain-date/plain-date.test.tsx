@@ -110,7 +110,13 @@ describe('PlainDate', () => {
     });
 
     afterAll(() => {
-      process.env.TZ = originalTimeZone;
+      // Assigning undefined would set the string 'undefined' as the timezone. CI runs with TZ
+      // unset, so this branch is the one that matters there.
+      if (originalTimeZone === undefined) {
+        delete process.env.TZ;
+      } else {
+        process.env.TZ = originalTimeZone;
+      }
     });
 
     it('should be running under a negative-offset timezone', () => {

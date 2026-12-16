@@ -474,6 +474,42 @@ export const ExpandableRows: Story = {
 	args: { pageSize: 10 },
 };
 
+function NonExpandableRowsStory({ pageSize: argPageSize }: StoryArgs) {
+	const [page, setPage] = useState(1);
+	const pageSize = argPageSize ?? 10;
+
+	const result = useMemo(
+		() => queryData({ data: sampleUsers, page, pageSize }),
+		[page, pageSize],
+	);
+
+	return (
+		<div className="space-y-4">
+			<p className="text-sm text-muted-foreground">
+				Only active users can be expanded. Inactive users have no expand button.
+			</p>
+			<DataTable
+				columns={userColumns}
+				data={result.data}
+				getRowId={(row) => row.id}
+				page={page}
+				pageSize={pageSize}
+				totalCount={result.totalCount}
+				onPageChange={setPage}
+				rowInteraction={ROW_INTERACTION.EXPANDABLE}
+				expandedRowContent={UserExpandedContent}
+				getExpandedRowData={getExpandedUserData}
+				isRowExpandable={(row) => row.status === "Active"}
+			/>
+		</div>
+	);
+}
+
+export const NonExpandableRows: Story = {
+	render: (args) => <NonExpandableRowsStory pageSize={args.pageSize} />,
+	args: { pageSize: 10 },
+};
+
 type StatusBadgeProps = Readonly<{ value: string }>;
 
 function StatusBadge({ value }: StatusBadgeProps) {

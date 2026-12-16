@@ -145,6 +145,11 @@ export type DataTableProps<TData, TExpandedData = unknown> = Readonly<{
   expandedRowContent?: ComponentType<ExpandedRowContentProps<TData, TExpandedData>>;
   /** Async function to load expanded row data (only used when rowInteraction is EXPANDABLE) */
   getExpandedRowData?: (row: TData, rowId: string) => Promise<TExpandedData>;
+  /**
+   * Whether a row can be expanded (only used when rowInteraction is EXPANDABLE, default: every row).
+   * Rows that return false have no expand button, and close if they are already expanded.
+   */
+  isRowExpandable?: (row: TData) => boolean;
 
   // === Server-side Pagination ===
   /** Current page (1-indexed) */

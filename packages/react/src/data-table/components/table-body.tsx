@@ -25,6 +25,7 @@ export type TableBodyProps<TData, TExpandedData = unknown> = Readonly<{
   isLoadingExpanded?: boolean;
   onExpandRow?: (row: TData, rowId: string) => void;
   expandedRowContent?: ComponentType<ExpandedRowContentProps<TData, TExpandedData>>;
+  isRowExpandable?: (row: TData) => boolean;
   colorConfig?: DataTableColorConfig;
 }>;
 
@@ -44,6 +45,7 @@ function TableBody<TData, TExpandedData = unknown>({
   isLoadingExpanded = false,
   onExpandRow,
   expandedRowContent: ExpandedRowContent,
+  isRowExpandable = () => true,
   colorConfig,
 }: TableBodyProps<TData, TExpandedData>) {
   const isSelectable = rowInteraction === ROW_INTERACTION.SELECTION;
@@ -110,8 +112,10 @@ function TableBody<TData, TExpandedData = unknown>({
     <tbody>
       {data.map((row) => {
         const rowId = getRowId(row);
-        const isExpanded = expandedRowId === rowId;
-        const isCollapsingRow = collapsingRowId === rowId;
+        const canExpand = isRowExpandable(row);
+        const isExpanded = canExpand && expandedRowId === rowId;
+        // A row that can't expand skips the collapse animation, which would keep its data on screen
+        const isCollapsingRow = canExpand && collapsingRowId === rowId;
         const expandedContentId = `expanded-content-${rowId}`;
 
         return (
@@ -123,6 +127,7 @@ function TableBody<TData, TExpandedData = unknown>({
               isSelected={selectedRowIds.has(rowId)}
               onRowClick={onRowClick}
               onSelectionChange={onRowSelectionChange}
+              canExpand={canExpand}
               isExpanded={isExpanded}
               onExpandRow={onExpandRow}
               expandedContentId={expandedContentId}

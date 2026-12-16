@@ -4,7 +4,7 @@ import userEvent from '@testing-library/user-event';
 import { act } from 'react';
 import { DataTable } from './data-table';
 import { ROW_INTERACTION } from './constants';
-import type { DataTableColumn, FilterState, CellRendererProps } from './types';
+import type { DataTableColumn, DataTableProps, FilterState, CellRendererProps } from './types';
 import {
   type TestData,
   type ExpandedRowData,
@@ -2303,6 +2303,158 @@ describe('DataTable', () => {
 
       await waitFor(() => {
         expect(chevronButtons[0]).not.toHaveClass('bg-accent');
+      });
+    });
+
+    describe('when isRowExpandable returns false for a row', () => {
+      const isActive = (row: TestData) => row.status === 'Active';
+      const restrictedData = mockData.map((row) => ({ ...row, status: 'Inactive' }));
+
+      const renderTable = (props: Partial<DataTableProps<TestData, ExpandedRowData>> = {}) => {
+        const getTable = (overrides: Partial<DataTableProps<TestData, ExpandedRowData>> = {}) => (
+          <DataTable<TestData, ExpandedRowData>
+            {...createDefaultProps()}
+            {...expandableProps}
+            isRowExpandable={isActive}
+            {...props}
+            {...overrides}
+          />
+        );
+        const { rerender } = render(getTable());
+        return {
+          rerenderTable: (overrides: Partial<DataTableProps<TestData, ExpandedRowData>>) =>
+            rerender(getTable(overrides)),
+        };
+      };
+
+      const getRow = (name: string) =>
+        screen.getByRole('gridcell', { name }).closest('tr') as HTMLTableRowElement;
+
+      it('should render an expand button only on expandable rows', () => {
+        // Arrange
+        renderTable();
+
+        // Assert
+        expect(within(getRow('John Doe')).getByRole('button', { name: /expand/i })).toBeInTheDocument();
+        expect(within(getRow('Jane Smith')).queryByRole('button')).not.toBeInTheDocument();
+      });
+
+      it('should keep an empty first cell so columns stay aligned', () => {
+        // Arrange
+        renderTable();
+
+        const { cells } = getRow('Jane Smith');
+
+        // Assert
+        expect(cells).toHaveLength(getRow('John Doe').cells.length);
+        expect(cells[0]).toBeEmptyDOMElement();
+        expect(cells[1]).toHaveTextContent('Jane Smith');
+      });
+
+      it('should not expand when the row is clicked', async () => {
+        // Arrange
+        const user = userEvent.setup();
+        const getExpandedRowData = vi.fn();
+        renderTable({ getExpandedRowData });
+
+        // Act
+        await user.click(screen.getByText('Jane Smith'));
+        await user.click(getRow('Jane Smith').cells[0]);
+
+        // Assert
+        expect(getExpandedRowData).not.toHaveBeenCalled();
+        expect(screen.queryByTestId('expanded-content')).not.toBeInTheDocument();
+      });
+
+      it('should not expand or receive focus when using the keyboard', async () => {
+        // Arrange
+        const user = userEvent.setup();
+        const getExpandedRowData = vi.fn();
+        renderTable({ data: restrictedData, columns: [{ id: 'name', header: 'Name', accessorKey: 'name' }], getExpandedRowData });
+
+        // Act
+        await user.tab();
+
+        // Assert
+        restrictedData.forEach((row) => {
+          expect(getRow(row.name)).not.toContainElement(document.activeElement as HTMLElement);
+        });
+
+        // Act
+        await user.keyboard('{Enter} ');
+
+        // Assert
+        expect(getExpandedRowData).not.toHaveBeenCalled();
+        expect(screen.queryByTestId('expanded-content')).not.toBeInTheDocument();
+      });
+
+      it('should close an expanded row and remove its data immediately when it becomes non-expandable', async () => {
+        // Arrange
+        const user = userEvent.setup();
+        const { rerenderTable } = renderTable();
+        await user.click(within(getRow('John Doe')).getByRole('button', { name: /expand/i }));
+        expect(await screen.findByTestId('expanded-data')).toBeInTheDocument();
+
+        // Act
+        rerenderTable({ data: restrictedData });
+
+        // Assert
+        expect(screen.queryByTestId('expanded-content')).not.toBeInTheDocument();
+        expect(screen.queryByTestId('expanded-data')).not.toBeInTheDocument();
+        expect(screen.queryByRole('button', { name: /expand/i })).not.toBeInTheDocument();
+      });
+
+      it('should stay closed when a row that was closed becomes expandable again', async () => {
+        // Arrange
+        const user = userEvent.setup();
+        const { rerenderTable } = renderTable();
+        await user.click(within(getRow('John Doe')).getByRole('button', { name: /expand/i }));
+        expect(await screen.findByTestId('expanded-data')).toBeInTheDocument();
+
+        // Act
+        rerenderTable({ data: restrictedData });
+        rerenderTable({ data: mockData });
+
+        // Assert
+        expect(within(getRow('John Doe')).getByRole('button', { name: /expand/i })).toHaveAttribute('aria-expanded', 'false');
+        await waitFor(() => {
+          expect(screen.queryByTestId('expanded-content')).not.toBeInTheDocument();
+        });
+      });
+
+      it('should discard data that arrives after the row becomes non-expandable', async () => {
+        // Arrange
+        const user = userEvent.setup();
+        const { promise, resolve } = createDeferredPromise<ExpandedRowData>();
+        const { rerenderTable } = renderTable({ getExpandedRowData: vi.fn().mockReturnValue(promise) });
+        await user.click(within(getRow('John Doe')).getByRole('button', { name: /expand/i }));
+        expect(screen.getByTestId('expanded-loading')).toHaveTextContent('true');
+
+        // Act
+        rerenderTable({ data: restrictedData });
+        expect(screen.queryByTestId('expanded-loading')).not.toBeInTheDocument();
+        await act(async () => {
+          resolve({ details: 'Late data', metadata: { count: 1 } });
+        });
+
+        // Assert
+        expect(screen.queryByTestId('expanded-content')).not.toBeInTheDocument();
+        expect(screen.queryByText('Late data')).not.toBeInTheDocument();
+      });
+
+      it('should keep another expanded row open', async () => {
+        // Arrange
+        const user = userEvent.setup();
+        const { rerenderTable } = renderTable({ isRowExpandable: undefined });
+        await user.click(within(getRow('John Doe')).getByRole('button', { name: /expand/i }));
+        expect(await screen.findByTestId('expanded-data')).toBeInTheDocument();
+
+        // Act
+        rerenderTable({ isRowExpandable: isActive });
+
+        // Assert
+        expect(screen.getByTestId('expanded-data')).toBeInTheDocument();
+        expect(within(getRow('Jane Smith')).queryByRole('button')).not.toBeInTheDocument();
       });
     });
   });

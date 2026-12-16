@@ -15,6 +15,7 @@ export type TableRowProps<TData> = Readonly<{
   onSelectionChange?: (rowId: string, selected: boolean) => void;
   children: ReactNode;
   // Expandable row props
+  canExpand?: boolean;
   isExpanded?: boolean;
   onExpandRow?: (row: TData, rowId: string) => void;
   expandedContentId?: string;
@@ -29,6 +30,7 @@ function TableRow<TData>({
   onRowClick,
   onSelectionChange,
   children,
+  canExpand = true,
   isExpanded = false,
   onExpandRow,
   expandedContentId,
@@ -87,19 +89,21 @@ function TableRow<TData>({
     >
       {isExpandable && (
         <td className="w-10 px-4 py-3">
-          <Button
-            icon={ChevronRightIcon}
-            variant="ghost"
-            size="sm"
-            onClick={handleExpandClick}
-            aria-expanded={isExpanded}
-            aria-controls={isExpanded ? expandedContentId : undefined}
-            aria-label="Expand row"
-            className={cn(
-              'h-6 w-6 transition-colors duration-300 [&_svg]:transition-transform [&_svg]:duration-300',
-              isExpanded && 'bg-accent hover:bg-accent [&_svg]:rotate-90'
-            )}
-          />
+          {canExpand && (
+            <Button
+              icon={ChevronRightIcon}
+              variant="ghost"
+              size="sm"
+              onClick={handleExpandClick}
+              aria-expanded={isExpanded}
+              aria-controls={isExpanded ? expandedContentId : undefined}
+              aria-label="Expand row"
+              className={cn(
+                'h-6 w-6 transition-colors duration-300 [&_svg]:transition-transform [&_svg]:duration-300',
+                isExpanded && 'bg-accent hover:bg-accent [&_svg]:rotate-90'
+              )}
+            />
+          )}
         </td>
       )}
       {isSelectable && (

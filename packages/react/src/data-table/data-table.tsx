@@ -17,6 +17,7 @@ function DataTable<TData, TExpandedData = unknown>({
   onSelectionChange,
   expandedRowContent,
   getExpandedRowData,
+  isRowExpandable = () => true,
   page,
   pageSize,
   totalCount,
@@ -39,6 +40,17 @@ function DataTable<TData, TExpandedData = unknown>({
   const [expandedRowId, setExpandedRowId] = useState<string | null>(null);
   const [expandedData, setExpandedData] = useState<TExpandedData | null>(null);
   const [isLoadingExpanded, setIsLoadingExpanded] = useState(false);
+
+  const isExpandedRowBlocked =
+    expandedRowId !== null &&
+    data.some((row) => getRowId(row) === expandedRowId && !isRowExpandable(row));
+
+  // Reset during render so the row never paints as expanded once it can't be
+  if (isExpandedRowBlocked) {
+    setExpandedRowId(null);
+    setExpandedData(null);
+    setIsLoadingExpanded(false);
+  }
 
   const handleExpandRow = useCallback(
     async (row: TData, rowId: string) => {
@@ -132,6 +144,7 @@ function DataTable<TData, TExpandedData = unknown>({
             isLoadingExpanded={isLoadingExpanded}
             onExpandRow={handleExpandRow}
             expandedRowContent={expandedRowContent}
+            isRowExpandable={isRowExpandable}
             colorConfig={colorConfig}
           />
         </table>

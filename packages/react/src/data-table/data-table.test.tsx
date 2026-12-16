@@ -2442,6 +2442,68 @@ describe('DataTable', () => {
         expect(screen.queryByText('Late data')).not.toBeInTheDocument();
       });
 
+      it('should keep another row loading when the blocked row request fails', async () => {
+        // Arrange
+        const user = userEvent.setup();
+        const blockedRequest = createDeferredPromise<ExpandedRowData>();
+        const currentRequest = createDeferredPromise<ExpandedRowData>();
+        const getExpandedRowData = vi
+          .fn()
+          .mockReturnValueOnce(blockedRequest.promise)
+          .mockReturnValueOnce(currentRequest.promise);
+        const activeData = mockData.map((row) => ({ ...row, status: 'Active' }));
+        const { rerenderTable } = renderTable({ data: activeData, getExpandedRowData });
+        await user.click(within(getRow('John Doe')).getByRole('button', { name: /expand/i }));
+
+        // Act
+        rerenderTable({ data: [{ ...activeData[0], status: 'Inactive' }, activeData[1]] });
+        await user.click(within(getRow('Jane Smith')).getByRole('button', { name: /expand/i }));
+        await act(async () => {
+          blockedRequest.reject(new Error('Forbidden'));
+        });
+
+        // Assert
+        expect(screen.getByTestId('expanded-row-name')).toHaveTextContent('Jane Smith');
+        expect(screen.getByTestId('expanded-loading')).toHaveTextContent('true');
+
+        // Act
+        await act(async () => {
+          currentRequest.resolve({ details: 'Jane data', metadata: { count: 1 } });
+        });
+
+        // Assert
+        expect(screen.getByTestId('expanded-loading')).toHaveTextContent('false');
+        expect(screen.getByTestId('expanded-data')).toHaveTextContent('Jane data');
+      });
+
+      it('should ignore data requested before the block when the row is reopened', async () => {
+        // Arrange
+        const user = userEvent.setup();
+        const staleRequest = createDeferredPromise<ExpandedRowData>();
+        const freshRequest = createDeferredPromise<ExpandedRowData>();
+        const getExpandedRowData = vi
+          .fn()
+          .mockReturnValueOnce(staleRequest.promise)
+          .mockReturnValueOnce(freshRequest.promise);
+        const { rerenderTable } = renderTable({ getExpandedRowData });
+        await user.click(within(getRow('John Doe')).getByRole('button', { name: /expand/i }));
+        rerenderTable({ data: restrictedData });
+        rerenderTable({ data: mockData });
+        await user.click(within(getRow('John Doe')).getByRole('button', { name: /expand/i }));
+
+        // Act
+        await act(async () => {
+          freshRequest.resolve({ details: 'Fresh data', metadata: { count: 2 } });
+        });
+        await act(async () => {
+          staleRequest.resolve({ details: 'Stale data', metadata: { count: 1 } });
+        });
+
+        // Assert
+        expect(getExpandedRowData).toHaveBeenCalledTimes(2);
+        expect(screen.getByTestId('expanded-data')).toHaveTextContent('Fresh data');
+      });
+
       it('should keep another expanded row open', async () => {
         // Arrange
         const user = userEvent.setup();

@@ -1,4 +1,4 @@
-import { useMemo, useState, useCallback } from 'react';
+import { useMemo, useRef, useState, useCallback } from 'react';
 import { cn } from '../utils/tailwind';
 import type { DataTableProps } from './types';
 import { DEFAULT_COLOR_CONFIG } from './types';
@@ -40,6 +40,7 @@ function DataTable<TData, TExpandedData = unknown>({
   const [expandedRowId, setExpandedRowId] = useState<string | null>(null);
   const [expandedData, setExpandedData] = useState<TExpandedData | null>(null);
   const [isLoadingExpanded, setIsLoadingExpanded] = useState(false);
+  const latestExpandRequest = useRef(0);
 
   const isExpandedRowBlocked =
     expandedRowId !== null &&
@@ -62,6 +63,9 @@ function DataTable<TData, TExpandedData = unknown>({
         return;
       }
 
+      latestExpandRequest.current += 1;
+      const request = latestExpandRequest.current;
+
       // Expand the new row
       setExpandedRowId(rowId);
       setExpandedData(null);
@@ -71,6 +75,8 @@ function DataTable<TData, TExpandedData = unknown>({
       if (getExpandedRowData) {
         try {
           const data = await getExpandedRowData(row, rowId);
+          if (request !== latestExpandRequest.current) return;
+
           // Only update if this row is still expanded
           setExpandedRowId((currentId) => {
             if (currentId === rowId) {
@@ -80,6 +86,8 @@ function DataTable<TData, TExpandedData = unknown>({
             return currentId;
           });
         } catch {
+          if (request !== latestExpandRequest.current) return;
+
           // Handle error silently, keep loading state
           setIsLoadingExpanded(false);
         }

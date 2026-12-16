@@ -52,7 +52,42 @@ jobs:
         run: sed -i 's|^SF:src/|SF:packages/react/src/|g' packages/react/coverage/lcov.info
 
       - name: SonarQube Scan
+        id: sonar
+        continue-on-error: true
         uses: SonarSource/sonarqube-scan-action@7006c4492b2e0ee0f816d36501671557c97f5995 # v8.1.0
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
           GITHUB_TOKEN: ${{ github.token }}
+
+      # A revoked or expired token makes SonarCloud return HTTP 401/403 before
+      # analysis starts. That must not block a pull request. Pushes, including
+      # main, still fail. When the token works, this action's result stands:
+      # analysis errors, quality-gate failures, and scanner crashes fail the job.
+      - name: Fail unless SonarCloud rejected the token before analysis
+        if: steps.sonar.outcome == 'failure'
+        shell: bash
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+          GITHUB_TOKEN: ${{ github.token }}
+          GITHUB_EVENT_NAME: ${{ github.event_name }}
+        run: |
+          set -uo pipefail
+          scanner=""
+          if [ -n "${RUNNER_TOOL_CACHE:-}" ] && [ -d "$RUNNER_TOOL_CACHE/sonar-scanner-cli" ]; then
+            scanner="$(find "$RUNNER_TOOL_CACHE/sonar-scanner-cli" -type f -name sonar-scanner -print -quit 2>/dev/null || true)"
+          fi
+          if [ -z "$scanner" ]; then
+            echo "SonarQube scan failed before a scanner log was available to classify."
+            exit 1
+          fi
+          log="${RUNNER_TEMP}/sonar-scan.log"
+          set +e
+          "$scanner" -Dsonar.projectBaseDir=. >"$log" 2>&1
+          scan_code=$?
+          set -e
+          cat "$log"
+          if [ "$scan_code" -eq 0 ]; then
+            echo "SonarQube scan failed in the action and succeeded on re-run. Failing closed."
+            exit 1
+          fi
+          node .github/scripts/classify-sonar-failure.mjs "$log" "$GITHUB_EVENT_NAME"
